@@ -1,267 +1,1357 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Візуальна стратегія Blackwood</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- React та Babel -->
-    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-    <!-- Lucide іконки -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap');
-        body { font-family: 'Inter', sans-serif; }
-        .icon-container svg { width: 100%; height: 100%; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO Мета-теги (за SEO-ТЗ Блоку 3) -->
+  <title>Купити розвивальні іграшки Монтессорі 1–7 років | Ліхтарик</title>
+  <meta name="description" content="Дерев'яні іграшки Монтессорі та настільні ігри для дітей 1–7 років. Добірки за віком, подарункове пакування, доставка по Україні. Обирайте в «Ліхтарик»!">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph для соцмереж -->
+  <meta property="og:title" content="Купити розвивальні іграшки Монтессорі 1–7 років | Ліхтарик">
+  <meta property="og:description" content="Дерев'яні іграшки Монтессорі та настільні ігри з готовим підбором за віком. Доставка по всій Україні.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="uk_UA">
+
+  <!-- Google Fonts: Nunito (заголовки) + Inter (основний текст) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Google Tag Manager (встав свій контейнер замість GTM-XXXXXXX) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+  </script>
+  <!--
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-XXXXXXX');</script>
+  -->
+  <!-- End Google Tag Manager -->
+
+  <style>
+    :root {
+      /* Палітра бренду «Ліхтарик» */
+      --bg-main: #FAF7F2;
+      --bg-surface: #FFFFFF;
+      --bg-warm: #F3ECE1;
+      --accent-primary: #E06D4F;       /* Теракота з логотипу */
+      --accent-primary-hover: #C9583B;
+      --accent-yellow: #F7C443;        /* Зірочка / тепле світло */
+      --accent-yellow-soft: #FEF6DE;
+      --accent-sage: #6B9679;          /* Природний зелений Монтессорі */
+      --accent-sage-soft: #EBF3EE;
+      --accent-wood: #D9B482;          /* Натуральне дерево */
+
+      --text-main: #262422;
+      --text-muted: #5E5A55;
+      --border-soft: #E8E0D5;
+
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 28px;
+      --shadow-sm: 0 4px 16px rgba(38, 36, 34, 0.05);
+      --shadow-md: 0 12px 32px rgba(38, 36, 34, 0.08);
+
+      --font-heading: 'Nunito', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --container: 1160px;
+      --transition: 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-heading);
+      line-height: 1.2;
+      color: var(--text-main);
+      font-weight: 800;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 72px 0;
+    }
+
+    /* Кнопки CTA */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 1.05rem;
+      padding: 16px 28px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      transition: transform var(--transition), background-color var(--transition), box-shadow var(--transition);
+      text-align: center;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-primary);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(224, 109, 79, 0.28);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-primary-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(224, 109, 79, 0.35);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-surface);
+      color: var(--text-main);
+      border: 2px solid var(--border-soft);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+      transform: translateY(-2px);
+    }
+
+    .btn-sm {
+      padding: 11px 20px;
+      font-size: 0.95rem;
+    }
+
+    /* Плейсхолдери під фото (квадратики для заміни) */
+    .photo-placeholder {
+      width: 100%;
+      background-color: var(--bg-warm);
+      border: 2px dashed var(--accent-wood);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      color: var(--text-muted);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .photo-placeholder--square {
+      aspect-ratio: 1 / 1;
+    }
+
+    .photo-placeholder--landscape {
+      aspect-ratio: 4 / 3;
+    }
+
+    .photo-placeholder__icon {
+      width: 44px;
+      height: 44px;
+      margin-bottom: 10px;
+      opacity: 0.65;
+    }
+
+    .photo-placeholder__label {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .photo-placeholder__hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Коли ти вставиш реальне <img> всередину .photo-placeholder, воно ідеально заповнить блок */
+    .photo-placeholder img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand__logo-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background-color: var(--bg-surface);
+      border: 1.5px dashed var(--accent-wood);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .brand__logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .brand__name {
+      font-family: var(--font-heading);
+      font-weight: 900;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .brand__sub {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .nav {
+      display: none;
+      gap: 28px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .nav a:hover {
+      color: var(--accent-primary);
+    }
+
+    .header__actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .header__phone {
+      display: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    /* Screen 1: Hero */
+    .hero {
+      padding: 48px 0 72px;
+    }
+
+    .hero__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--accent-yellow-soft);
+      color: #8A6100;
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 8px 16px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.2vw, 3.15rem);
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero__subtitle {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      max-width: 560px;
+    }
+
+    .hero__cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .hero__trust {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      padding-top: 20px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .hero__trust span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--accent-sage);
+      display: inline-block;
+    }
+
+    /* Section Header */
+    .section-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 48px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+      margin-bottom: 14px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    /* Screen 2: Age Collections */
+    .age-section {
+      background-color: var(--bg-surface);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .card {
+      background-color: var(--bg-main);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .card__tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin: 18px 0 12px;
+      background-color: var(--accent-sage-soft);
+      color: #3B6348;
+    }
+
+    .card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+
+    .card__desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+      flex-grow: 1;
+    }
+
+    .card__footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .price {
+      font-family: var(--font-heading);
+      font-weight: 900;
+      font-size: 1.25rem;
+      color: var(--text-main);
+    }
+
+    /* Screen 3: Benefits (Why Likhtaryk vs Marketplaces) */
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .benefit-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .benefit-card__icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      font-size: 1.5rem;
+    }
+
+    .benefit-card__icon--wood { background-color: var(--accent-yellow-soft); }
+    .benefit-card__icon--sage { background-color: var(--accent-sage-soft); }
+    .benefit-card__icon--coral { background-color: #FDECE7; }
+
+    .benefit-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+
+    .benefit-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Screen 4: Popular Sets */
+    .sets-section {
+      background-color: var(--bg-surface);
+    }
+
+    .set-card {
+      background-color: var(--bg-main);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .set-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .set-card h3 {
+      font-size: 1.2rem;
+      margin: 18px 0 8px;
+    }
+
+    .set-card__meta {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      flex-grow: 1;
+    }
+
+    .set-card__list {
+      list-style: none;
+      margin-bottom: 20px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .set-card__list li {
+      position: relative;
+      padding-left: 18px;
+      margin-bottom: 6px;
+    }
+
+    .set-card__list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--accent-sage);
+      font-weight: 700;
+    }
+
+    /* Screen 5: Main CTA Form */
+    .form-section {
+      background: linear-gradient(180deg, var(--bg-main) 0%, var(--bg-warm) 100%);
+    }
+
+    .form-wrapper {
+      background-color: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-soft);
+      padding: 36px 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .form-info h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      margin-bottom: 16px;
+    }
+
+    .form-info p {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .form-perks {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      font-size: 0.95rem;
+    }
+
+    .form-perks li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 500;
+    }
+
+    .lead-form {
+      display: grid;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 14px 16px;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--text-main);
+      background-color: var(--bg-main);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      outline: none;
+      transition: border-color var(--transition), background-color var(--transition);
+    }
+
+    .form-control:focus {
+      border-color: var(--accent-primary);
+      background-color: #FFFFFF;
+    }
+
+    .radio-group {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .radio-option {
+      position: relative;
+    }
+
+    .radio-option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .radio-option span {
+      display: block;
+      text-align: center;
+      padding: 12px 10px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-soft);
+      background-color: var(--bg-main);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .radio-option input:checked + span {
+      border-color: var(--accent-primary);
+      background-color: #FDECE7;
+      color: var(--accent-primary-hover);
+    }
+
+    .form-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .form-success {
+      display: none;
+      background-color: var(--accent-sage-soft);
+      border: 1.5px solid var(--accent-sage);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      text-align: center;
+    }
+
+    .form-success.is-visible {
+      display: block;
+    }
+
+    .form-success h3 {
+      color: #2B5037;
+      margin-bottom: 8px;
+    }
+
+    /* Screen 6: FAQ */
+    .faq-list {
+      max-width: 820px;
+      margin: 0 auto;
+      display: grid;
+      gap: 14px;
+    }
+
+    .faq-item {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .faq-question h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .faq-icon {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--accent-primary);
+      transition: transform var(--transition);
+      flex-shrink: 0;
+    }
+
+    .faq-item.is-open .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+
+    .faq-answer__inner {
+      padding: 0 24px 20px;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    /* Footer */
+    .footer {
+      background-color: #262422;
+      color: #EAE4DC;
+      padding: 56px 0 32px;
+    }
+
+    .footer__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .footer__brand-name {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      margin-bottom: 10px;
+    }
+
+    .footer__text {
+      color: #B8B0A6;
+      font-size: 0.92rem;
+      max-width: 340px;
+    }
+
+    .footer__title {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 1rem;
+      color: #FFFFFF;
+      margin-bottom: 12px;
+    }
+
+    .footer__list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 0.92rem;
+      color: #CFC8BF;
+    }
+
+    .footer__list a:hover {
+      color: var(--accent-yellow);
+    }
+
+    .footer__bottom {
+      padding-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #9E968C;
+    }
+
+    .goit-notice {
+      color: var(--accent-yellow);
+      font-weight: 600;
+    }
+
+    /* Desktop Responsive */
+    @media (min-width: 768px) {
+      .nav {
+        display: flex;
+      }
+
+      .header__phone {
+        display: inline-block;
+      }
+
+      .hero {
+        padding: 64px 0 88px;
+      }
+
+      .hero__grid {
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 48px;
+      }
+
+      .cards-grid,
+      .benefits-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .form-wrapper {
+        grid-template-columns: 1fr 1fr;
+        padding: 48px;
+      }
+
+      .footer__grid {
+        grid-template-columns: 1.3fr 1fr 1fr;
+      }
+
+      .footer__bottom {
+        flex-direction: row;
+        text-align: left;
+      }
+    }
+  </style>
 </head>
-<body class="bg-slate-50">
-    <div id="root">
-        <div class="flex items-center justify-center min-h-screen text-slate-400 font-medium">
-            Завантаження стратегії...
+<body>
+  <!-- Google Tag Manager (noscript) — заміни GTM-XXXXXXX на свій ID -->
+  <!--
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  -->
+  <!-- End Google Tag Manager (noscript) -->
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#" class="brand" aria-label="Ліхтарик — на головну">
+        <div class="brand__logo-box">
+          <!-- ЗАМІНИ НА ЛОГОТИП: розкоментуй рядок нижче і вкажи шлях до файлу -->
+          <!-- <img src="images/logo.png" alt="Логотип інтернет-магазину Ліхтарик"> -->
+          LOGO
         </div>
+        <div>
+          <span class="brand__name">ЛІХТАРИК</span>
+          <span class="brand__sub">Розвивальні іграшки 1–7 років</span>
+        </div>
+      </a>
+
+      <nav class="nav" aria-label="Головна навігація">
+        <a href="#age-collections">За віком</a>
+        <a href="#why-us">Переваги</a>
+        <a href="#popular-sets">Набори</a>
+        <a href="#faq">Питання</a>
+      </nav>
+
+      <div class="header__actions">
+        <a href="tel:+380671234567" class="header__phone">+38 (067) 123-45-67</a>
+        <a href="#order-form" class="btn btn-primary btn-sm">Підібрати іграшки</a>
+      </div>
     </div>
+  </header>
 
-    <script type="text/babel">
-        // Покращений компонент іконок з перевіркою завантаження бібліотеки
-        const Icon = ({ name, className }) => {
-            const [svg, setSvg] = React.useState('');
-            
-            React.useEffect(() => {
-                const checkLucide = setInterval(() => {
-                    if (window.lucide && window.lucide.icons) {
-                        const iconData = window.lucide.icons[name] || window.lucide.icons['HelpCircle'];
-                        if (iconData) {
-                            setSvg(iconData.toSvg({ class: className }));
-                            clearInterval(checkLucide);
-                        }
-                    }
-                }, 100);
-                return () => clearInterval(checkLucide);
-            }, [name, className]);
+  <main>
+    <!-- ЕКРАН 1: HERO -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <div class="badge">✨ Інтернет-магазин розвивальних іграшок</div>
+          <h1>Розвивальні іграшки Монтессорі, які перетворюють гру на пізнання світу</h1>
+          <p class="hero__subtitle">
+            Дерев'яні іграшки та настільні ігри для дітей 1–7 років, згруповані за віком і навичками. Без зайвого пошуку — для щоденного розвитку вдома або готового подарунка з доставкою по Україні.
+          </p>
+          <div class="hero__cta-group">
+            <a href="#order-form" class="btn btn-primary">Підібрати іграшки за віком</a>
+            <a href="#popular-sets" class="btn btn-secondary">Дивитися набори</a>
+          </div>
+          <div class="hero__trust">
+            <span><i class="dot"></i> Натуральний бук і безпечні фарби</span>
+            <span><i class="dot"></i> Відправка в день замовлення</span>
+            <span><i class="dot"></i> Подарункове пакування</span>
+          </div>
+        </div>
 
-            return <div className="icon-container inline-block" dangerouslySetInnerHTML={{ __html: svg }} />;
-        };
+        <div class="hero__media">
+          <div class="photo-placeholder photo-placeholder--square">
+            <!-- ЗАМІНИ НА ГОЛОВНЕ ФОТО: розкоментуй рядок нижче -->
+            <!-- <img src="images/hero-montessori.jpg" alt="Дерев'яні розвивальні іграшки Монтессорі для дітей від магазину Ліхтарик"> -->
+            <svg class="photo-placeholder__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <path d="M21 15l-5-5L5 21"></path>
+            </svg>
+            <div class="photo-placeholder__label">Фото 1: Головний екран (1:1)</div>
+            <div class="photo-placeholder__hint">images/hero-montessori.jpg — дитина грається з дерев'яними іграшками</div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        const App = () => {
-            const benchmarks = [
-                {
-                    brand: "Bagllet",
-                    focus: "Техно-логіка",
-                    url: "bagllet.com",
-                    fullUrl: "https://bagllet.com/product/bg210em/",
-                    whatToTake: "Ієрархія блоків. Окремо сторітелінг, окремо — чіткі параметри. Відчуття надійності через структуру.",
-                    icon: "Settings",
-                    iconColor: "text-blue-600",
-                    color: "bg-blue-50",
-                    borderColor: "border-blue-200"
-                },
-                {
-                    brand: "Lona Prist",
-                    focus: "Арт-мінімалізм",
-                    url: "lonaprist.com",
-                    fullUrl: "https://lonaprist.com/products/small-nicole-in-brown?variant=45091640869176",
-                    whatToTake: "Сприйняття сумки як скульптури. Тексти про натхнення формою та лініями. Інтелектуальний вайб.",
-                    icon: "Palette",
-                    iconColor: "text-purple-600",
-                    color: "bg-purple-50",
-                    borderColor: "border-purple-200"
-                },
-                {
-                    brand: "Kate Kore",
-                    focus: "Mood & Utility",
-                    url: "katekore.com",
-                    fullUrl: "https://katekore.com/product/square-tote-dark-chocolate-suede/",
-                    whatToTake: "Тональність. Опис того, як сумка 'почувається' в руках. Поєднання естетики та повсякденної зручності.",
-                    icon: "Smile",
-                    iconColor: "text-orange-600",
-                    color: "bg-orange-50",
-                    borderColor: "border-orange-200"
-                },
-                {
-                    brand: "VONA (Kapsula)",
-                    focus: "Lifestyle Context",
-                    url: "kapsula.com.ua",
-                    fullUrl: "https://kapsula.com.ua/tovar/vs-v3801-03011/",
-                    whatToTake: "Акцент на поєднанні з гардеробом. Сумка не сама по собі, а як частина стильного образу.",
-                    icon: "Eye",
-                    iconColor: "text-emerald-600",
-                    color: "bg-emerald-50",
-                    borderColor: "border-emerald-200"
-                }
-            ];
+    <!-- ЕКРАН 2: ДОБІРКИ ЗА ВІКОМ -->
+    <section id="age-collections" class="age-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Готові добірки розвивальних іграшок за віком дитини</h2>
+          <p>Обирайте набори Монтессорі за віком без годин у каталогах — кожна добірка відповідає етапу розвитку малюка.</p>
+        </div>
 
-            const structureSteps = [
-                { id: 1, title: "Storytelling (Lona Prist style)", desc: "Легенда про породу дерева та філософію форми.", icon: "BookOpen" },
-                { id: 2, title: "Техпаспорт (Bagllet style)", desc: "Матеріали, розміри, фурнітура — чітко по пунктах.", icon: "Info" },
-                { id: 3, title: "Lifestyle (Kate Kore style)", desc: "Як носити та що відчуває власниця.", icon: "Smile" },
-                { id: 4, title: "Практичність (VONA style)", desc: "Що влізе? (iPhone Pro, гаманець, ключі).", icon: "Package" },
-                { id: 5, title: "Вага & Догляд", desc: "Зняття страху 'важкого дерева' + поради.", icon: "Weight" }
-            ];
+        <div class="cards-grid">
+          <!-- Картка 1–3 роки -->
+          <article class="card">
+            <div class="photo-placeholder photo-placeholder--square">
+              <!-- ЗАМІНИ НА ФОТО 1-3 РОКИ -->
+              <!-- <img src="images/age-1-3.jpg" alt="Дерев'яний сортер Монтессорі для розвитку дрібної моторики дітей 1-3 років"> -->
+              <svg class="photo-placeholder__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <path d="M21 15l-5-5L5 21"></path>
+              </svg>
+              <div class="photo-placeholder__label">Фото 2: Вік 1–3 роки (1:1)</div>
+              <div class="photo-placeholder__hint">images/age-1-3.jpg</div>
+            </div>
+            <span class="card__tag">1–3 роки</span>
+            <h3>Для малюків 1–3 роки: дрібна моторика та сенсорика</h3>
+            <p class="card__desc">
+              Сортери, рамки-вкладиші, пірамідки та шнурівки з натурального дерева. Допомагають вивчати кольори, форми й тренувати пальчики.
+            </p>
+            <div class="card__footer">
+              <span class="price">від 890 грн</span>
+              <a href="#order-form" class="btn btn-secondary btn-sm js-select-age" data-age="1-3">Обрати вік</a>
+            </div>
+          </article>
 
-            return (
-                <div className="min-h-screen p-4 md:p-8 text-slate-900 animate-in fade-in duration-700">
-                    <div className="max-w-5xl mx-auto space-y-12">
-                        
-                        {/* Header */}
-                        <div className="text-center space-y-4">
-                            <div className="inline-block px-4 py-1.5 bg-indigo-100 text-indigo-700 rounded-full text-xs font-bold uppercase tracking-wider">
-                                Benchmark Analysis
-                            </div>
-                            <h1 className="text-3xl md:text-5xl font-extrabold text-slate-900 tracking-tight">
-                                Візуальна стратегія <span className="text-indigo-600">Blackwood</span>
-                            </h1>
-                            <p className="text-slate-500 max-w-2xl mx-auto text-lg leading-relaxed">
-                                Обрала 4 бренди,які сподобалися візуально.
-                            </p>
-                        </div>
+          <!-- Картка 3–5 років -->
+          <article class="card">
+            <div class="photo-placeholder photo-placeholder--square">
+              <!-- ЗАМІНИ НА ФОТО 3-5 РОКІВ -->
+              <!-- <img src="images/age-3-5.jpg" alt="Розвивальні іграшки для дітей 3-5 років для розвитку логіки та мислення"> -->
+              <svg class="photo-placeholder__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <path d="M21 15l-5-5L5 21"></path>
+              </svg>
+              <div class="photo-placeholder__label">Фото 3: Вік 3–5 років (1:1)</div>
+              <div class="photo-placeholder__hint">images/age-3-5.jpg</div>
+            </div>
+            <span class="card__tag">3–5 років</span>
+            <h3>Для дошкільнят 3–5 років: логіка, мовлення та уява</h3>
+            <p class="card__desc">
+              Набори Монтессорі, дерев'яні балансири, мозаїки та перші настільні ігри для розвитку логіки, посидючості та словникового запасу.
+            </p>
+            <div class="card__footer">
+              <span class="price">від 1 150 грн</span>
+              <a href="#order-form" class="btn btn-secondary btn-sm js-select-age" data-age="3-5">Обрати вік</a>
+            </div>
+          </article>
 
-                        {/* 1. Market Benchmarks */}
-                        <section className="space-y-6">
-                            <h2 className="text-2xl font-bold flex items-center gap-3">
-                                <div className="w-2 h-8 bg-indigo-600 rounded-full" />
-                                Взірці для натхнення
-                            </h2>
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                {benchmarks.map((b, idx) => (
-                                    <div key={idx} className={`${b.color} border ${b.borderColor} p-6 rounded-3xl transition-all hover:shadow-md hover:border-indigo-300 group relative`}>
-                                        <div className="flex justify-between items-start mb-4">
-                                            <div className="p-3 bg-white rounded-2xl shadow-sm">
-                                                <Icon name={b.icon} className={`w-7 h-7 ${b.iconColor}`} />
-                                            </div>
-                                            <a 
-                                                href={b.fullUrl} 
-                                                target="_blank" 
-                                                rel="noopener noreferrer"
-                                                className="text-[10px] font-bold text-slate-400 flex items-center gap-1 hover:text-indigo-600 transition-colors uppercase bg-white/50 px-2 py-1 rounded-lg border border-slate-100"
-                                            >
-                                                {b.url} <Icon name="ExternalLink" className="w-3 h-3 ml-1" />
-                                            </a>
-                                        </div>
-                                        <a href={b.fullUrl} target="_blank" rel="noopener noreferrer" className="block group">
-                                            <h3 className="font-bold text-xl mb-1 group-hover:text-indigo-600 transition-colors flex items-center gap-2">
-                                                {b.brand}
-                                            </h3>
-                                        </a>
-                                        <p className="text-xs font-bold text-indigo-600 uppercase tracking-widest mb-3">{b.focus}</p>
-                                        <div className="h-px bg-slate-200 w-full mb-4 opacity-50" />
-                                        <p className="text-sm text-slate-700 leading-relaxed font-medium">
-                                            <span className="text-slate-400 mr-2">Що беремо:</span>
-                                            {b.whatToTake}
-                                        </p>
-                                    </div>
-                                ))}
-                            </div>
-                        </section>
+          <!-- Картка 5–7 років -->
+          <article class="card">
+            <div class="photo-placeholder photo-placeholder--square">
+              <!-- ЗАМІНИ НА ФОТО 5-7 РОКІВ -->
+              <!-- <img src="images/age-5-7.jpg" alt="Настільні ігри для дітей 5-7 років та підготовки до школи"> -->
+              <svg class="photo-placeholder__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <path d="M21 15l-5-5L5 21"></path>
+              </svg>
+              <div class="photo-placeholder__label">Фото 4: Вік 5–7 років (1:1)</div>
+              <div class="photo-placeholder__hint">images/age-5-7.jpg</div>
+            </div>
+            <span class="card__tag">5–7 років</span>
+            <h3>Для дітей 5–7 років: підготовка до школи та настільні ігри</h3>
+            <p class="card__desc">
+              Стратегічні настільні ігри для дошкільнят, дерев'яні головоломки й конструктори для просторового мислення, лічби та командної гри.
+            </p>
+            <div class="card__footer">
+              <span class="price">від 1 250 грн</span>
+              <a href="#order-form" class="btn btn-secondary btn-sm js-select-age" data-age="5-7">Обрати вік</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-                        {/* 2. Ideal Card Structure */}
-                        <section className="space-y-6">
-                            <h2 className="text-2xl font-bold flex items-center gap-3">
-                                <div className="w-2 h-8 bg-emerald-500 rounded-full" />
-                                Формула ідеального тексту
-                            </h2>
-                            <div className="bg-white border border-slate-200 rounded-[2rem] p-6 md:p-10 shadow-xl shadow-slate-200/50 relative overflow-hidden">
-                                <div className="relative space-y-6">
-                                    {structureSteps.map((step, idx) => (
-                                        <div key={idx} className="flex items-start gap-6 group">
-                                            <div className="flex-none w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center text-slate-400 font-black text-xl group-hover:bg-indigo-600 group-hover:text-white transition-all transform group-hover:rotate-6">
-                                                {step.id}
-                                            </div>
-                                            <div className="flex-1 pb-6 border-b border-slate-100 last:border-0">
-                                                <div className="flex items-center gap-2 mb-2 text-indigo-500">
-                                                    <Icon name={step.icon} className="w-6 h-6" />
-                                                    <h4 className="font-bold text-lg text-slate-800 ml-2">{step.title}</h4>
-                                                </div>
-                                                <p className="text-slate-500 leading-relaxed">{step.desc}</p>
-                                            </div>
-                                        </div>
-                                    ))}
-                                </div>
-                            </div>
-                        </section>
+    <!-- ЕКРАН 3: ЧОМУ ЛІХТАРИК -->
+    <section id="why-us">
+      <div class="container">
+        <div class="section-header">
+          <h2>Чому інтернет-магазин розвивальних іграшок «Ліхтарик» зручніший за маркетплейси</h2>
+          <p>Замість тисяч однотипних карток — ретельно відібраний каталог, де кожна іграшка справді працює на розвиток.</p>
+        </div>
 
-                        {/* 3. Case Study */}
-                        <section className="space-y-6">
-                            <h2 className="text-2xl font-bold flex items-center gap-3">
-                                <div className="w-2 h-8 bg-rose-500 rounded-full" />
-                                Кейс: Aurora Purple Heart
-                            </h2>
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                <div className="bg-slate-200/50 p-8 rounded-3xl border border-slate-200">
-                                    <h3 className="font-bold text-slate-400 mb-6 uppercase tracking-widest text-sm">
-                                        Було (Технічно)
-                                    </h3>
-                                    <ul className="space-y-4 text-sm text-slate-500 font-medium">
-                                        <li className="flex gap-3"><span className="text-rose-400">✕</span> Складна назва без пояснень</li>
-                                        <li className="flex gap-3"><span className="text-rose-400">✕</span> "Дерево Амарант" — клієнт не знає цінності</li>
-                                        <li className="flex gap-3"><span className="text-rose-400">✕</span> Параметри в загальному списку</li>
-                                        <li className="flex gap-3"><span className="text-rose-400">✕</span> Відсутність lifestyle-емоцій</li>
-                                    </ul>
-                                </div>
-                                <div className="bg-indigo-950 text-white p-8 rounded-3xl shadow-2xl relative overflow-hidden group">
-                                    <h3 className="font-bold text-indigo-400 mb-6 uppercase tracking-widest text-sm">
-                                        Стане (Blackwood Style)
-                                    </h3>
-                                    <ul className="space-y-4 text-sm relative z-10 font-medium">
-                                        <li className="flex gap-3 items-start">
-                                            <Icon name="CheckCircle" className="w-5 h-5 text-emerald-400 flex-none" />
-                                            <span><strong>Легенда Амаранту:</strong> Історія про дерево "Пурпурне серце".</span>
-                                        </li>
-                                        <li className="flex gap-3 items-start">
-                                            <Icon name="CheckCircle" className="w-5 h-5 text-emerald-400 flex-none" />
-                                            <span><strong>Сенсорність:</strong> Відчуття шкіри та гладкості смоли.</span>
-                                        </li>
-                                        <li className="flex gap-3 items-start">
-                                            <Icon name="CheckCircle" className="w-5 h-5 text-emerald-400 flex-none" />
-                                            <span><strong>Контекст:</strong> "Ідеальна для театру чи прогулянки".</span>
-                                        </li>
-                                        <li className="flex gap-3 items-start">
-                                            <Icon name="CheckCircle" className="w-5 h-5 text-emerald-400 flex-none" />
-                                            <span><strong>Вага-трігер:</strong> "Легша за літрову пляшку води" (559г).</span>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </section>
+        <div class="benefits-grid">
+          <div class="benefit-card">
+            <div class="benefit-card__icon benefit-card__icon--wood">🌳</div>
+            <h3>Безпечні дерев'яні іграшки без токсичних фарб</h3>
+            <p>
+              Використовуємо гладко відшліфований бук без гострих кутів і сертифіковані фарби на водній основі. Безпечно навіть для найменших дослідників.
+            </p>
+          </div>
 
-                        {/* 4. Weight Trigger */}
-                        <div className="bg-gradient-to-br from-emerald-600 to-emerald-700 rounded-[2.5rem] p-8 md:p-12 text-white flex flex-col md:flex-row items-center gap-8 justify-between shadow-2xl shadow-emerald-200">
-                            <div className="space-y-4 text-center md:text-left">
-                                <h3 className="text-3xl font-black uppercase tracking-tighter leading-none">
-                                    Головний інструмент: <br/> ВАГА
-                                </h3>
-                                <p className="opacity-90 text-sm max-w-sm leading-relaxed">
-                                    Дерево асоціюється з вагою. Наше завдання — зруйнувати цей міф у перших трьох реченнях.
-                                </p>
-                            </div>
-                            <div className="flex items-center gap-6 bg-white/10 p-6 rounded-[2rem] backdrop-blur-md border border-white/20">
-                                <div className="text-right">
-                                    <div className="text-5xl font-black italic leading-none tracking-tighter">559г</div>
-                                    <div className="text-[10px] font-black uppercase tracking-widest opacity-60 mt-1 text-center leading-none">Вага AURORA</div>
-                                </div>
-                                <Icon name="ArrowRight" className="w-8 h-8 text-emerald-300" />
-                                <div className="text-base font-bold leading-tight">
-                                    "Легша за ваш <br/>ноутбук"
-                                </div>
-                            </div>
-                        </div>
+          <div class="benefit-card">
+            <div class="benefit-card__icon benefit-card__icon--sage">🎯</div>
+            <h3>Жодних випадкових товарів — лише користь для розвитку</h3>
+            <p>
+              Вузька спеціалізація на методиці Монтессорі та настільних іграх. Кожен набір перевірено за віковими нормами моторики, логіки й мовлення.
+            </p>
+          </div>
 
-                        {/* Footer */}
-                        <div className="text-center py-8 border-t border-slate-200">
-                            <p className="text-slate-400 text-[10px] font-bold uppercase tracking-[0.3em]">
-                                Порівнювала опис з Aurora Purple Heart Bordeaux
-                            </p>
-                        </div>
-                    </div>
+          <div class="benefit-card">
+            <div class="benefit-card__icon benefit-card__icon--coral">🎁</div>
+            <h3>Подарункове пакування та швидка доставка по Україні</h3>
+            <p>
+              Шукаєте подарунок дитині? Відправляємо Новою Поштою в день замовлення, за бажанням додаємо крафт-пакування й листівку безкоштовно.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ЕКРАН 4: ПОПУЛЯРНІ НАБОРИ -->
+    <section id="popular-sets" class="sets-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Популярні набори Монтессорі та настільні ігри</h2>
+          <p>Готові рішення з чесною ціною — ідеально для щоденних занять удома або як продуманий подарунок.</p>
+        </div>
+
+        <div class="cards-grid">
+          <!-- Набір 1 -->
+          <article class="set-card">
+            <div class="photo-placeholder photo-placeholder--square">
+              <!-- ЗАМІНИ НА ФОТО НАБОРУ 1 -->
+              <!-- <img src="images/set-first-discoveries.jpg" alt="Набір Монтессорі Перші відкриття для дитини 1-3 роки"> -->
+              <svg class="photo-placeholder__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <path d="M21 15l-5-5L5 21"></path>
+              </svg>
+              <div class="photo-placeholder__label">Фото 5: Набір «Перші відкриття»</div>
+              <div class="photo-placeholder__hint">images/set-first-discoveries.jpg</div>
+            </div>
+            <h3>Набір «Перші відкриття» (1–3 роки)</h3>
+            <p class="set-card__meta">Базовий комплект для розвитку дрібної моторики та перших логічних зв'язків.</p>
+            <ul class="set-card__list">
+              <li>Дерев'яний геометричний сортер</li>
+              <li>Веселкова пірамідка з бука</li>
+              <li>Картки-підказки для батьків</li>
+            </ul>
+            <div class="card__footer">
+              <span class="price">1 050 грн</span>
+              <a href="#order-form" class="btn btn-primary btn-sm js-select-set" data-age="1-3" data-set="Набір «Перші відкриття» (1–3 роки)">Замовити</a>
+            </div>
+          </article>
+
+          <!-- Набір 2 -->
+          <article class="set-card">
+            <div class="photo-placeholder photo-placeholder--square">
+              <!-- ЗАМІНИ НА ФОТО НАБОРУ 2 -->
+              <!-- <img src="images/set-balance-sorter.jpg" alt="Дерев'яний баланс-конструктор і сортер Монтессорі 3-5 років"> -->
+              <svg class="photo-placeholder__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <path d="M21 15l-5-5L5 21"></path>
+              </svg>
+              <div class="photo-placeholder__label">Фото 6: Баланс-конструктор + сортер</div>
+              <div class="photo-placeholder__hint">images/set-balance-sorter.jpg</div>
+            </div>
+            <h3>Дерев'яний баланс-конструктор + сортер (3–5 років)</h3>
+            <p class="set-card__meta">Хіт серед батьків дошкільнят для розвитку логіки, рівноваги та просторової уяви.</p>
+            <ul class="set-card__list">
+              <li>Балансир «Лісові друзі» (18 деталей)</li>
+              <li>Сортер за кольорами й розмірами</li>
+              <li>Мішечок із бавовни для зберігання</li>
+            </ul>
+            <div class="card__footer">
+              <span class="price">1 150 грн</span>
+              <a href="#order-form" class="btn btn-primary btn-sm js-select-set" data-age="3-5" data-set="Баланс-конструктор + сортер (3–5 років)">Замовити</a>
+            </div>
+          </article>
+
+          <!-- Набір 3 -->
+          <article class="set-card">
+            <div class="photo-placeholder photo-placeholder--square">
+              <!-- ЗАМІНИ НА ФОТО НАБОРУ 3 -->
+              <!-- <img src="images/set-boardgames.jpg" alt="Сімейний сет настільних ігор для дітей 5-7 років"> -->
+              <svg class="photo-placeholder__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <path d="M21 15l-5-5L5 21"></path>
+              </svg>
+              <div class="photo-placeholder__label">Фото 7: Сімейний сет ігор</div>
+              <div class="photo-placeholder__hint">images/set-boardgames.jpg</div>
+            </div>
+            <h3>Сімейний сет настільних ігор (5–7 років)</h3>
+            <p class="set-card__meta">Дві динамічні гри для підготовки до школи та затишних вечорів усією родиною.</p>
+            <ul class="set-card__list">
+              <li>Гра на логіку й швидку лічбу</li>
+              <li>Мемо-головоломка з дерев'яними фішками</li>
+              <li>Готове подарункове пакування</li>
+            </ul>
+            <div class="card__footer">
+              <span class="price">1 290 грн</span>
+              <a href="#order-form" class="btn btn-primary btn-sm js-select-set" data-age="5-7" data-set="Сімейний сет настільних ігор (5–7 років)">Замовити</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ЕКРАН 5: ГОЛОВНА ЦІЛЬОВА ДІЯ (ФОРМА) -->
+    <section id="order-form" class="form-section">
+      <div class="container">
+        <div class="form-wrapper">
+          <div class="form-info">
+            <div class="badge">💡 Безкоштовний підбір за 15 хвилин</div>
+            <h2>Отримайте персональну підбірку або оформіть замовлення за 1 хвилину</h2>
+            <p>
+              Залиште контакти й оберіть вік дитини — надішлемо в месенджер 3–4 варіанти іграшок під ваш запит і бюджет або одразу підтвердимо обраний набір.
+            </p>
+            <ul class="form-perks">
+              <li>✅ Без нав'язливих дзвінків — пишемо у зручний месенджер</li>
+              <li>✅ Ціни на сайті завжди чесні, без націнок маркетплейсів</li>
+              <li>✅ Відправка по Україні в день підтвердження</li>
+            </ul>
+          </div>
+
+          <div>
+            <form id="likhtaryk-lead-form" class="lead-form" novalidate>
+              <div class="form-group">
+                <label for="user-name">Ваше ім'я *</label>
+                <input type="text" id="user-name" name="name" class="form-control" placeholder="Наприклад, Олена" required>
+              </div>
+
+              <div class="form-group">
+                <label for="user-contact">Телефон або Telegram / Viber *</label>
+                <input type="text" id="user-contact" name="contact" class="form-control" placeholder="+38 (0__) ___-__-__ або @username" required>
+              </div>
+
+              <div class="form-group">
+                <label for="child-age">Вік дитини</label>
+                <select id="child-age" name="child_age" class="form-control">
+                  <option value="1-3">1–3 роки (моторика та сенсорика)</option>
+                  <option value="3-5">3–5 років (логіка, мовлення та уява)</option>
+                  <option value="5-7">5–7 років (підготовка до школи, настільні ігри)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Для якої мети шукаєте?</label>
+                <div class="radio-group">
+                  <label class="radio-option">
+                    <input type="radio" name="goal" value="for_self" checked>
+                    <span>Для своєї дитини</span>
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="goal" value="for_gift">
+                    <span>На подарунок 🎁</span>
+                  </label>
                 </div>
-            );
-        };
+              </div>
 
-        const root = ReactDOM.createRoot(document.getElementById('root'));
-        root.render(<App />);
-    </script>
+              <!-- Приховане поле, якщо клікнули на конкретний набір -->
+              <input type="hidden" id="selected-set" name="selected_set" value="Персональна підбірка">
+
+              <!-- ГОЛОВНА КНОПКА ДЛЯ GTM / GA4 (Key Event: generate_lead) -->
+              <button type="submit" id="cta-submit-btn" class="btn btn-primary" style="width: 100%;">
+                Отримати підбірку іграшок
+              </button>
+
+              <p class="form-note">Натискаючи кнопку, ви погоджуєтеся на обробку контактних даних для зв'язку щодо замовлення.</p>
+            </form>
+
+            <!-- Повідомлення після успішної відправки -->
+            <div id="form-success-msg" class="form-success" role="status" aria-live="polite">
+              <h3>Дякуємо! Заявку отримано 🎉</h3>
+              <p>Ми вже готуємо добірку іграшок «Ліхтарик» і зв'яжемося з вами протягом 15 хвилин у робочий час.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ЕКРАН 6: FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-header">
+          <h2>Часті запитання про доставку та вибір іграшок</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item is-open">
+            <button class="faq-question" type="button" aria-expanded="true">
+              <h3>Як швидко ви відправляєте замовлення по Україні?</h3>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer" style="max-height: 200px;">
+              <div class="faq-answer__inner">
+                Замовлення, підтверджені до 16:00, відправляємо того ж дня Новою Поштою або Укрпоштою. Доставка по Україні зазвичай займає 1–2 дні.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              <h3>Чи можна замовити іграшку одразу в подарунковому пакуванні?</h3>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer__inner">
+                Так! Позначте у формі «На подарунок», і ми безкоштовно запакуємо набір у фірмовий крафт-папір зі стрічкою та додамо листівку з вашим підписом.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              <h3>З яких матеріалів виготовлені дерев'яні іграшки?</h3>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer__inner">
+                Усі дерев'яні іграшки виготовлені з натурального карпатського бука та берези, ретельно відшліфовані й вкриті гіпоалергенними фарбами на водній основі, безпечними для малюків від 1 року.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__brand-name">ЛІХТАРИК</div>
+          <p class="footer__text">
+            Світ розвитку починається з гри. Онлайн-магазин розвивальних іграшок Монтессорі, дерев'яних наборів і настільних ігор для дітей 1–7 років.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer__title">Контакти</div>
+          <ul class="footer__list">
+            <li><a href="tel:+380671234567">+38 (067) 123-45-67</a></li>
+            <li><a href="mailto:hello@likhtaryk.ua">hello@likhtaryk.ua</a></li>
+            <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram: @likhtaryk.toys</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer__title">Графік роботи</div>
+          <ul class="footer__list">
+            <li>Пн–Пт: 09:00 – 19:00</li>
+            <li>Сб–Нд: 10:00 – 17:00</li>
+            <li>Доставка по всій Україні</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span>© 2026 Ліхтарик. Усі права захищено.</span>
+        <!-- Обов'язковий рядок за умовами Блоку 3 -->
+        <span class="goit-notice">Навчальний проєкт GoIT. Бізнес вигаданий</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JS: Акордеон FAQ, автозаповнення форми та подія dataLayer для GTM/GA4 -->
+  <script>
+    // 1. Автовибір віку та набору при кліку на картки
+    document.querySelectorAll('.js-select-age, .js-select-set').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const age = btn.getAttribute('data-age');
+        const set = btn.getAttribute('data-set');
+        const ageSelect = document.getElementById('child-age');
+        const setInput = document.getElementById('selected-set');
+
+        if (age && ageSelect) ageSelect.value = age;
+        if (set && setInput) setInput.value = set;
+      });
+    });
+
+    // 2. Обробка форми + відправка події generate_lead у dataLayer (для GTM -> GA4)
+    const leadForm = document.getElementById('likhtaryk-lead-form');
+    const successMsg = document.getElementById('form-success-msg');
+
+    leadForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById('user-name').value.trim();
+      const contact = document.getElementById('user-contact').value.trim();
+
+      if (!name || !contact) {
+        alert('Будь ласка, заповніть ім’я та контакт для зв’язку.');
+        return;
+      }
+
+      const age = document.getElementById('child-age').value;
+      const goal = leadForm.querySelector('input[name="goal"]:checked').value;
+      const selectedSet = document.getElementById('selected-set').value;
+
+      // Подія для GTM (створи тригер Custom Event з назвою generate_lead)
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'generate_lead',
+        child_age: age,
+        purchase_goal: goal,
+        selected_set: selectedSet
+      });
+
+      leadForm.style.display = 'none';
+      successMsg.classList.add('is-visible');
+    });
+
+    // 3. FAQ Акордеон
+    document.querySelectorAll('.faq-question').forEach(button => {
+      button.addEventListener('click', () => {
+        const item = button.parentElement;
+        const answer = item.querySelector('.faq-answer');
+        const isOpen = item.classList.contains('is-open');
+
+        // Закриваємо інші
+        document.querySelectorAll('.faq-item').forEach(other => {
+          other.classList.remove('is-open');
+          other.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+          other.querySelector('.faq-answer').style.maxHeight = null;
+        });
+
+        // Відкриваємо поточний, якщо був закритий
+        if (!isOpen) {
+          item.classList.add('is-open');
+          button.setAttribute('aria-expanded', 'true');
+          answer.style.maxHeight = answer.scrollHeight + 'px';
+        }
+      });
+    });
+  </script>
 </body>
 </html>
