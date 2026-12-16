@@ -20,14 +20,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
- <!-- Google Tag Manager -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MCWVBZ88"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
-<!-- End Google Tag Manager -->
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MCWVBZ88"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <!-- End Google Tag Manager -->
 
   <style>
     :root {
@@ -333,7 +333,34 @@
       font-size: 1.06rem;
       color: var(--ink-muted);
       max-width: 540px;
-      margin-bottom: 34px;
+      margin-bottom: 24px;
+    }
+
+    /* Блок ціннісної пропозиції (оффер) */
+    .offer-callout {
+      background-color: var(--accent-sage-bg);
+      border: 1px solid var(--accent-sage);
+      border-left: 4px solid var(--accent-terracotta);
+      padding: 14px 18px;
+      margin-bottom: 30px;
+      max-width: 540px;
+    }
+
+    .offer-callout__tag {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-terracotta);
+      margin-bottom: 4px;
+    }
+
+    .offer-callout__text {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink-dark);
+      line-height: 1.4;
     }
 
     .hero__actions {
@@ -652,7 +679,18 @@
       font-weight: 500;
       display: flex;
       justify-content: space-between;
+      align-items: center;
       gap: 12px;
+    }
+
+    .form-guarantees li.is-bonus {
+      font-weight: 700;
+      color: var(--ink-dark);
+    }
+
+    .form-guarantees li.is-bonus span {
+      color: var(--accent-terracotta);
+      font-weight: 800;
     }
 
     .form-guarantees span {
@@ -660,6 +698,7 @@
       font-size: 0.82rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
+      flex-shrink: 0;
     }
 
     .form-panel {
@@ -1018,12 +1057,6 @@
   </style>
 </head>
 <body>
-  <!-- Google Tag Manager (noscript) — заміни GTM-XXXXXXX на свій ID і розкоментуй -->
-  <!--
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX"
-  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-  -->
-  <!-- End Google Tag Manager (noscript) -->
 
   <!-- HEADER -->
   <header class="header">
@@ -1061,6 +1094,12 @@
           <p class="hero__lead">
             Дерев'яні іграшки та настільні ігри для дітей 1–7 років, згруповані за віком і навичками. Без зайвого пошуку — для щоденного розвитку вдома або готового подарунка з доставкою по Україні.
           </p>
+
+          <!-- Ціннісна пропозиція (Оффер Блоку 1) -->
+          <div class="offer-callout">
+            <span class="offer-callout__tag">Спеціальна пропозиція</span>
+            <p class="offer-callout__text">+ 100 бонусних гривень на наступну покупку при замовленні на сайті</p>
+          </div>
 
           <div class="hero__actions">
             <a href="#order-form" class="btn btn-primary">Підібрати іграшки за віком</a>
@@ -1325,6 +1364,7 @@
           </p>
 
           <ul class="form-guarantees">
+            <li class="is-bonus">+ 100 бонусних гривень на наступну покупку <span>При замовленні на сайті</span></li>
             <li>Відповідь у Telegram або Viber <span>До 15 хвилин</span></li>
             <li>Безкоштовне подарункове пакування <span>За запитом</span></li>
             <li>Оплата при отриманні або онлайн <span>Без ризику</span></li>
@@ -1389,7 +1429,7 @@
           <div id="form-success-msg" class="form-success" role="status" aria-live="polite">
             <span class="eyebrow">Заявку прийнято</span>
             <h3>Дякуємо за звернення</h3>
-            <p>Ми вже готуємо підбірку іграшок «Ліхтарик» і напишемо вам у зручний месенджер протягом 15 хвилин у робочий час.</p>
+            <p>Ми вже готуємо підбірку іграшок «Ліхтарик» і напишемо вам у зручний месенджер протягом 15 хвилин у робочий час. За вами закріплено + 100 бонусних гривень на наступну покупку.</p>
             <button type="button" id="reset-form-btn" class="btn btn-outline btn-sm">Надіслати ще одну заявку</button>
           </div>
         </div>
