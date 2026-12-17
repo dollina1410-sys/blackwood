@@ -755,13 +755,6 @@
       color: var(--ink-dark);
     }
 
-    .field__optional {
-      font-weight: 500;
-      color: var(--ink-light);
-      text-transform: none;
-      letter-spacing: 0;
-    }
-
     .input {
       width: 100%;
       padding: 14px 16px;
@@ -1439,8 +1432,8 @@
             </div>
 
             <div class="field">
-              <label for="user-email">Email <span class="field__optional">(необов'язково — для підбірки та бонусу)</span></label>
-              <input type="email" id="user-email" name="email" class="input" placeholder="olena@example.com">
+              <label for="user-email">Email *</label>
+              <input type="email" id="user-email" name="email" class="input" placeholder="olena@example.com" required>
             </div>
 
             <div class="field">
@@ -1468,19 +1461,19 @@
 
             <label class="checkbox-field" for="email-opt-in">
               <input type="checkbox" id="email-opt-in" name="email_opt_in">
-              <span>Погоджуюся отримувати email-розсилку з підбірками за віком, новинками та нагадуванням про +100 грн на друге замовлення</span>
+              <span>Хочу отримувати email-розсилку з новинками, акціями та добірками іграшок</span>
             </label>
 
             <input type="hidden" id="selected-set" name="selected_set" value="Персональна підбірка">
 
-            <div id="form-error" class="form-error-text">Будь ласка, заповніть ім'я та контакт для зв'язку.</div>
+            <div id="form-error" class="form-error-text">Будь ласка, заповніть ім'я, контакт і коректний email.</div>
 
             <button type="submit" id="cta-submit-btn" class="btn btn-primary" style="width: 100%;">
               Отримати підбірку іграшок
             </button>
 
             <p class="form-footnote">
-              Натискаючи кнопку, ви погоджуєтеся на обробку контактних даних для консультації та оформлення замовлення.
+              Натискаючи кнопку, ви погоджуєтеся з політикою конфіденційності та обробкою даних для зв'язку щодо заявки.
             </p>
           </form>
 
@@ -1642,11 +1635,14 @@
       const contact = contactInput.value.trim();
       const email = emailInput.value.trim();
       const emailOptIn = emailOptInCheckbox.checked;
+      const emailValid = email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
       nameInput.classList.toggle('is-error', !name);
       contactInput.classList.toggle('is-error', !contact);
+      emailInput.classList.toggle('is-error', !emailValid);
 
-      if (!name || !contact) {
+      if (!name || !contact || !emailValid) {
+        errorMsg.textContent = "Будь ласка, заповніть ім'я, контакт і коректний email.";
         errorMsg.classList.add('is-visible');
         return;
       }
