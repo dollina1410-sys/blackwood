@@ -49,6 +49,7 @@
 
       --font-main: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
       --container: 1200px;
+      --header-height-mobile: 64px;
       --transition: 0.2s ease;
     }
 
@@ -245,12 +246,12 @@
       z-index: 2;
     }
 
-    /* HEADER (Mobile-first: бургер зліва, лого в центрі, UA|EN справа) */
+    /* HEADER (Mobile-first: бургер зліва, лого рівно в центрі) */
     .header {
       position: sticky;
       top: 0;
-      z-index: 100;
-      background-color: rgba(250, 247, 242, 0.96);
+      z-index: 120;
+      background-color: rgba(250, 247, 242, 0.98);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
@@ -260,11 +261,11 @@
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      height: 64px;
+      height: var(--header-height-mobile);
       gap: 8px;
     }
 
-    /* Мобільна кнопка-бургер без рамки */
+    /* Мобільна кнопка-бургер без рамки (перетворюється на хрестик при відкритті) */
     .menu-toggle {
       justify-self: start;
       width: 40px;
@@ -286,6 +287,18 @@
       height: 2px;
       background-color: var(--ink-dark);
       transition: transform var(--transition), opacity var(--transition);
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(1) {
+      transform: translateY(8px) rotate(45deg);
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(3) {
+      transform: translateY(-8px) rotate(-45deg);
     }
 
     .brand {
@@ -358,46 +371,19 @@
       white-space: nowrap;
     }
 
-    /* Перемикач мови UA | EN */
-    .lang-switch {
-      display: inline-flex;
-      border: 1px solid var(--border);
-      background-color: var(--bg-white);
-    }
-
-    .lang-switch button {
-      background: transparent;
-      border: none;
-      font-family: var(--font-main);
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 7px 9px;
-      color: var(--ink-muted);
-      cursor: pointer;
-      transition: background-color var(--transition), color var(--transition);
-    }
-
-    .lang-switch button:first-child {
-      border-right: 1px solid var(--border);
-    }
-
-    .lang-switch button.is-active {
-      background-color: var(--ink-dark);
-      color: #FFFFFF;
-    }
-
-    /* Затемнений та розмитий фон під бокове меню */
+    /* Затемнений та розмитий фон під хедером */
     .menu-backdrop {
       position: fixed;
-      inset: 0;
+      top: var(--header-height-mobile);
+      left: 0;
+      right: 0;
+      bottom: 0;
       background-color: rgba(31, 29, 27, 0.45);
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
       opacity: 0;
       pointer-events: none;
-      z-index: 190;
+      z-index: 90;
       transition: opacity 0.25s ease;
     }
 
@@ -406,46 +392,27 @@
       pointer-events: auto;
     }
 
-    /* Бокове виїзне меню зліва (Drawer) */
+    /* Бокове виїзне меню зліва (відкривається під хедером, не закриваючи його) */
     .mobile-menu {
       position: fixed;
-      top: 0;
+      top: var(--header-height-mobile);
       left: 0;
-      height: 100vh;
-      height: 100dvh;
+      height: calc(100vh - var(--header-height-mobile));
+      height: calc(100dvh - var(--header-height-mobile));
       width: min(300px, 82vw);
       background-color: var(--bg-linen);
       border-right: 1px solid var(--border);
-      z-index: 200;
-      padding: 20px 24px 28px;
+      z-index: 100;
+      padding: 12px 24px 28px;
       display: flex;
       flex-direction: column;
       transform: translateX(-100%);
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-y: auto;
     }
 
     .mobile-menu.is-open {
       transform: translateX(0);
-    }
-
-    .mobile-menu__head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 10px;
-    }
-
-    .mobile-menu__close {
-      background: transparent;
-      border: none;
-      font-family: var(--font-main);
-      font-size: 1.75rem;
-      line-height: 1;
-      color: var(--ink-dark);
-      cursor: pointer;
-      padding: 4px;
     }
 
     .mobile-menu__links {
@@ -1239,11 +1206,6 @@
         gap: 20px;
       }
 
-      .lang-switch button {
-        font-size: 0.75rem;
-        padding: 8px 10px;
-      }
-
       .menu-toggle,
       .menu-backdrop,
       .mobile-menu {
@@ -1327,7 +1289,7 @@
   <!-- HEADER -->
   <header class="header">
     <div class="container header__inner">
-      <!-- Зліва на мобільному: бургер без рамки -->
+      <!-- Зліва на мобільному: бургер без рамки (перетворюється на хрестик) -->
       <button type="button" id="mobile-menu-toggle" class="menu-toggle" aria-label="Відкрити меню" aria-expanded="false" aria-controls="mobile-menu">
         <span></span>
         <span></span>
@@ -1338,51 +1300,41 @@
       <a href="#" class="brand" aria-label="Ліхтарик — на головну">
         <img src="1.jpeg" alt="Логотип інтернет-магазину Ліхтарик" class="brand__logo" onerror="this.style.display='none'">
         <div class="brand__text">
-          <span class="brand__name" data-i18n="brand_name">Ліхтарик</span>
-          <span class="brand__sub" data-i18n="brand_sub">Розвивальні іграшки 1–7 років</span>
+          <span class="brand__name">Ліхтарик</span>
+          <span class="brand__sub">Розвивальні іграшки 1–7 років</span>
         </div>
       </a>
 
       <!-- Навігація (десктоп) -->
       <nav class="nav" aria-label="Навігація сайтом">
-        <a href="#age-collections" data-i18n="nav_age">За віком</a>
-        <a href="#why-us" data-i18n="nav_approach">Підхід</a>
-        <a href="#popular-sets" data-i18n="nav_sets">Набори</a>
-        <a href="#faq" data-i18n="nav_faq">Питання</a>
+        <a href="#age-collections">За віком</a>
+        <a href="#why-us">Підхід</a>
+        <a href="#popular-sets">Набори</a>
+        <a href="#faq">Питання</a>
       </nav>
 
-      <!-- Справа: телефон (десктоп) + перемикання мови -->
+      <!-- Справа: телефон (на десктопі) / порожня колонка для центрування логотипа (на мобільному) -->
       <div class="header__right">
         <a href="tel:+380671234567" class="header__phone">+38 (067) 123-45-67</a>
-
-        <div class="lang-switch" role="group" aria-label="Вибір мови">
-          <button type="button" class="js-lang-btn is-active" data-lang="uk" aria-pressed="true">UA</button>
-          <button type="button" class="js-lang-btn" data-lang="en" aria-pressed="false">EN</button>
-        </div>
       </div>
     </div>
   </header>
 
-  <!-- Затемнення + блюр фону для мобільного меню -->
+  <!-- Затемнення + блюр фону під хедером -->
   <div id="menu-backdrop" class="menu-backdrop" aria-hidden="true"></div>
 
-  <!-- Бокове виїзне меню зліва -->
+  <!-- Бокове виїзне меню зліва (під хедером) -->
   <aside id="mobile-menu" class="mobile-menu" aria-label="Мобільна навігація" aria-hidden="true">
-    <div class="mobile-menu__head">
-      <span class="brand__name" data-i18n="brand_name">Ліхтарик</span>
-      <button type="button" id="mobile-menu-close" class="mobile-menu__close" aria-label="Закрити меню">&times;</button>
-    </div>
-
     <div class="mobile-menu__links">
-      <a href="#age-collections" class="js-mobile-link"><span data-i18n="nav_age">За віком</span><span>&rarr;</span></a>
-      <a href="#why-us" class="js-mobile-link"><span data-i18n="nav_approach">Підхід</span><span>&rarr;</span></a>
-      <a href="#popular-sets" class="js-mobile-link"><span data-i18n="nav_sets">Набори</span><span>&rarr;</span></a>
-      <a href="#faq" class="js-mobile-link"><span data-i18n="nav_faq">Питання</span><span>&rarr;</span></a>
+      <a href="#age-collections" class="js-mobile-link"><span>За віком</span><span>&rarr;</span></a>
+      <a href="#why-us" class="js-mobile-link"><span>Підхід</span><span>&rarr;</span></a>
+      <a href="#popular-sets" class="js-mobile-link"><span>Набори</span><span>&rarr;</span></a>
+      <a href="#faq" class="js-mobile-link"><span>Питання</span><span>&rarr;</span></a>
     </div>
 
     <div class="mobile-menu__meta">
       <a href="tel:+380671234567" class="mobile-menu__phone">+38 (067) 123-45-67</a>
-      <span class="mobile-menu__slogan" data-i18n="slogan">Світ розвитку починається з гри</span>
+      <span class="mobile-menu__slogan">Світ розвитку починається з гри</span>
     </div>
   </aside>
 
@@ -1391,31 +1343,31 @@
     <section class="hero">
       <div class="container hero__grid">
         <div>
-          <span class="eyebrow" data-i18n="slogan">Світ розвитку починається з гри</span>
-          <h1 data-i18n="hero_h1">Розвивальні іграшки Монтессорі, які перетворюють гру на пізнання світу</h1>
-          <p class="hero__lead" data-i18n="hero_lead">
-            Дерев'яні іграшки та настільні ігри для дітей 1–7 років, згруповані за віком і навичками. Без зайвого пошуку — для щоденного розвитку вдома або готового подарунка з доставкою по Україні.
+          <span class="eyebrow">Світ розвитку починається з гри</span>
+          <h1>Розвивальні іграшки Монтессорі, які перетворюють гру на пізнання світу</h1>
+          <p class="hero__lead">
+            Дерев'яні іграшки та настільні ігри для дітей 1–7 років, згруповані за віком і навичками. Без зайвого пошуку — для щоденного розвитку або готового подарунка.
           </p>
 
           <!-- Ціннісна пропозиція (Оффер Блоку 1) -->
           <div class="offer-callout">
-            <span class="offer-callout__tag" data-i18n="offer_tag">Спеціальна пропозиція</span>
-            <p class="offer-callout__text" data-i18n="offer_text">+100 грн на друге замовлення</p>
+            <span class="offer-callout__tag">Спеціальна пропозиція</span>
+            <p class="offer-callout__text">+100 грн на друге замовлення</p>
           </div>
 
           <div class="hero__actions">
-            <a href="#order-form" class="btn btn-primary" data-i18n="hero_cta">Підібрати іграшки за віком</a>
-            <a href="#popular-sets" class="link-cta" data-i18n="hero_secondary">Дивитися набори &rarr;</a>
+            <a href="#order-form" class="btn btn-primary">Підібрати іграшки за віком</a>
+            <a href="#popular-sets" class="link-cta">Дивитися набори &rarr;</a>
           </div>
 
           <div class="hero__meta">
             <div class="hero__meta-item">
-              <strong data-i18n="hero_meta1_title">Від 890 грн за набір</strong>
-              <span data-i18n="hero_meta1_sub">Чесні ціни без комісій маркетплейсів</span>
+              <strong>Від 890 грн за набір</strong>
+              <span>Чесні ціни без комісій маркетплейсів</span>
             </div>
             <div class="hero__meta-item">
-              <strong data-i18n="hero_meta2_title">Доставка 1–2 дні по Україні</strong>
-              <span data-i18n="hero_meta2_sub">Відправляємо замовлення в день підтвердження</span>
+              <strong>Доставка 1–2 дні по Україні</strong>
+              <span>Відправляємо замовлення в день підтвердження</span>
             </div>
           </div>
         </div>
@@ -1424,12 +1376,12 @@
           <div class="photo-box">
             <img src="2.jpeg" alt="Дерев'яні розвивальні іграшки Монтессорі для дітей від магазину Ліхтарик" onerror="this.style.display='none'">
             <div class="photo-box__frame">02</div>
-            <div class="photo-box__title" data-i18n="photo_02">Головне фото</div>
+            <div class="photo-box__title">Головне фото</div>
             <div class="photo-box__file">2.jpeg</div>
           </div>
           <div class="hero__caption">
-            <span data-i18n="hero_cap_left">Колекція Монтессорі</span>
-            <span data-i18n="hero_cap_right">Вік 1–7 років</span>
+            <span>Колекція Монтессорі</span>
+            <span>Вік 1–7 років</span>
           </div>
         </div>
       </div>
@@ -1440,19 +1392,19 @@
       <div class="container trust-strip__grid">
         <div class="trust-item">
           <span class="trust-item__num">01</span>
-          <span class="trust-item__text" data-i18n="trust_1">Підбір іграшок за віком дитини</span>
+          <span class="trust-item__text">Підбір іграшок за віком дитини</span>
         </div>
         <div class="trust-item">
           <span class="trust-item__num">02</span>
-          <span class="trust-item__text" data-i18n="trust_2">Натуральний бук і фарби на водній основі</span>
+          <span class="trust-item__text">Натуральний бук і фарби на водній основі</span>
         </div>
         <div class="trust-item">
           <span class="trust-item__num">03</span>
-          <span class="trust-item__text" data-i18n="trust_3">Безкоштовне крафт-пакування для подарунків</span>
+          <span class="trust-item__text">Безкоштовне крафт-пакування для подарунків</span>
         </div>
         <div class="trust-item">
           <span class="trust-item__num">04</span>
-          <span class="trust-item__text" data-i18n="trust_4">Швидка доставка по всій Україні</span>
+          <span class="trust-item__text">Швидка доставка по всій Україні</span>
         </div>
       </div>
     </div>
@@ -1461,9 +1413,9 @@
     <section id="age-collections" class="age-section">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow" data-i18n="age_eyebrow">Вікова навігація</span>
-          <h2 data-i18n="age_h2">Готові добірки розвивальних іграшок за віком дитини</h2>
-          <p data-i18n="age_lead">Обирайте набори Монтессорі за етапом розвитку малюка — кожна категорія сформована під конкретні навички.</p>
+          <span class="eyebrow">Вікова навігація</span>
+          <h2>Готові добірки розвивальних іграшок за віком дитини</h2>
+          <p>Обирайте набори Монтессорі за етапом розвитку малюка — кожна категорія сформована під конкретні навички.</p>
         </div>
 
         <div class="grid-3">
@@ -1476,12 +1428,12 @@
               <div class="photo-box__file">3.jpeg</div>
             </div>
             <div class="age-card__body">
-              <span class="age-card__label" data-i18n="age1_label">01 / Вік 1–3 роки</span>
-              <h3 data-i18n="age1_h3">Для малюків 1–3 роки: дрібна моторика та сенсорика</h3>
-              <p data-i18n="age1_p">Сортери, рамки-вкладиші, пірамідки та шнурівки з натурального дерева для координації рухів, кольорів і форм.</p>
+              <span class="age-card__label">01 / Вік 1–3 роки</span>
+              <h3>Для малюків 1–3 роки: дрібна моторика та сенсорика</h3>
+              <p>Сортери, рамки-вкладиші, пірамідки та шнурівки з натурального дерева для координації рухів, кольорів і форм.</p>
               <div class="card-bottom">
-                <span class="price" data-i18n="age1_price">від 890 грн</span>
-                <a href="#order-form" class="link-cta js-pick-age" data-age="1-3" data-label="Добірка для малюків 1–3 роки" data-label-en="Curated set for toddlers 1–3 yrs" data-i18n="pick_btn">Обрати &rarr;</a>
+                <span class="price">від 890 грн</span>
+                <a href="#order-form" class="link-cta js-pick-age" data-age="1-3" data-label="Добірка для малюків 1–3 роки">Обрати &rarr;</a>
               </div>
             </div>
           </article>
@@ -1495,12 +1447,12 @@
               <div class="photo-box__file">4.jpeg</div>
             </div>
             <div class="age-card__body">
-              <span class="age-card__label" data-i18n="age2_label">02 / Вік 3–5 років</span>
-              <h3 data-i18n="age2_h3">Для дошкільнят 3–5 років: логіка, мовлення та уява</h3>
-              <p data-i18n="age2_p">Набори Монтессорі, дерев'яні балансири, мозаїки та перші настільні ігри для розвитку логіки, уваги й мислення.</p>
+              <span class="age-card__label">02 / Вік 3–5 років</span>
+              <h3>Для дошкільнят 3–5 років: логіка, мовлення та уява</h3>
+              <p>Набори Монтессорі, дерев'яні балансири, мозаїки та перші настільні ігри для розвитку логіки, уваги й мислення.</p>
               <div class="card-bottom">
-                <span class="price" data-i18n="age2_price">від 1 150 грн</span>
-                <a href="#order-form" class="link-cta js-pick-age" data-age="3-5" data-label="Добірка для дошкільнят 3–5 років" data-label-en="Curated set for preschoolers 3–5 yrs" data-i18n="pick_btn">Обрати &rarr;</a>
+                <span class="price">від 1 150 грн</span>
+                <a href="#order-form" class="link-cta js-pick-age" data-age="3-5" data-label="Добірка для дошкільнят 3–5 років">Обрати &rarr;</a>
               </div>
             </div>
           </article>
@@ -1514,12 +1466,12 @@
               <div class="photo-box__file">5.jpeg</div>
             </div>
             <div class="age-card__body">
-              <span class="age-card__label" data-i18n="age3_label">03 / Вік 5–7 років</span>
-              <h3 data-i18n="age3_h3">Для дітей 5–7 років: підготовка до школи та настільні ігри</h3>
-              <p data-i18n="age3_p">Стратегічні настільні ігри для дошкільнят, дерев'яні головоломки й конструктори для лічби, пам'яті та командної гри.</p>
+              <span class="age-card__label">03 / Вік 5–7 років</span>
+              <h3>Для дітей 5–7 років: підготовка до школи та настільні ігри</h3>
+              <p>Стратегічні настільні ігри для дошкільнят, дерев'яні головоломки й конструктори для лічби, пам'яті та командної гри.</p>
               <div class="card-bottom">
-                <span class="price" data-i18n="age3_price">від 1 250 грн</span>
-                <a href="#order-form" class="link-cta js-pick-age" data-age="5-7" data-label="Добірка для дітей 5–7 років" data-label-en="Curated set for kids 5–7 yrs" data-i18n="pick_btn">Обрати &rarr;</a>
+                <span class="price">від 1 250 грн</span>
+                <a href="#order-form" class="link-cta js-pick-age" data-age="5-7" data-label="Добірка для дітей 5–7 років">Обрати &rarr;</a>
               </div>
             </div>
           </article>
@@ -1531,9 +1483,9 @@
     <section id="why-us" class="why-section">
       <div class="container why-layout">
         <div class="why-sticky">
-          <span class="eyebrow" data-i18n="why_eyebrow">Спеціалізований підхід</span>
-          <h2 data-i18n="why_h2">Чому інтернет-магазин розвивальних іграшок «Ліхтарик» зручніший за маркетплейси</h2>
-          <p style="color: var(--ink-muted); margin-top: 16px;" data-i18n="why_lead">
+          <span class="eyebrow">Спеціалізований підхід</span>
+          <h2>Чому інтернет-магазин розвивальних іграшок «Ліхтарик» зручніший за маркетплейси</h2>
+          <p style="color: var(--ink-muted); margin-top: 16px;">
             Замість тисяч випадкових карток — продумана колекція безпечних дерев'яних іграшок, де батькам легко обрати справді корисну гру або подарунок дитині.
           </p>
         </div>
@@ -1542,24 +1494,24 @@
           <div class="why-item">
             <span class="why-item__index">01</span>
             <div>
-              <h3 data-i18n="why1_h3">Безпечні дерев'яні іграшки без токсичних фарб</h3>
-              <p data-i18n="why1_p">Гладко відшліфований бук без гострих країв, гіпоалергенні фарби на водній основі та сертифікати безпеки для малюків від 1 року.</p>
+              <h3>Безпечні дерев'яні іграшки без токсичних фарб</h3>
+              <p>Гладко відшліфований бук без гострих країв, гіпоалергенні фарби на водній основі та сертифікати безпеки для малюків від 1 року.</p>
             </div>
           </div>
 
           <div class="why-item">
             <span class="why-item__index">02</span>
             <div>
-              <h3 data-i18n="why2_h3">Жодних випадкових товарів — лише користь для розвитку</h3>
-              <p data-i18n="why2_p">Вузька спеціалізація на іграшках Монтессорі та настільних іграх. Кожен набір відповідає віковим нормам розвитку моторики, логіки й мовлення.</p>
+              <h3>Жодних випадкових товарів — лише користь для розвитку</h3>
+              <p>Вузька спеціалізація на іграшках Монтессорі та настільних іграх. Кожен набір відповідає віковим нормам розвитку моторики, логіки й мовлення.</p>
             </div>
           </div>
 
           <div class="why-item">
             <span class="why-item__index">03</span>
             <div>
-              <h3 data-i18n="why3_h3">Подарункове пакування та швидка доставка по Україні</h3>
-              <p data-i18n="why3_p">Відправляємо замовлення в день підтвердження. Для подарунків безкоштовно додаємо лаконічне крафт-пакування та підписану листівку.</p>
+              <h3>Подарункове пакування та швидка доставка по Україні</h3>
+              <p>Відправляємо замовлення в день підтвердження. Для подарунків безкоштовно додаємо лаконічне крафт-пакування та підписану листівку.</p>
             </div>
           </div>
         </div>
@@ -1570,9 +1522,9 @@
     <section id="popular-sets" class="sets-section">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow" data-i18n="sets_eyebrow">Готові рішення</span>
-          <h2 data-i18n="sets_h2">Популярні набори Монтессорі та настільні ігри</h2>
-          <p data-i18n="sets_lead">Оптимальні комплекти з прозорою ціною — для занять удома або як продуманий подарунок на день народження.</p>
+          <span class="eyebrow">Готові рішення</span>
+          <h2>Популярні набори Монтессорі та настільні ігри</h2>
+          <p>Оптимальні комплекти з прозорою ціною — для занять удома або як продуманий подарунок на день народження.</p>
         </div>
 
         <div class="grid-3">
@@ -1581,20 +1533,20 @@
             <div class="photo-box">
               <img src="6.jpeg" alt="Набір Перші відкриття Монтессорі для дитини 1-3 роки" onerror="this.style.display='none'">
               <div class="photo-box__frame">06</div>
-              <div class="photo-box__title">First Discoveries</div>
+              <div class="photo-box__title">Перші відкриття</div>
               <div class="photo-box__file">6.jpeg</div>
             </div>
             <div class="set-card__body">
-              <span class="set-card__age" data-i18n="set1_age">1–3 роки / Моторика</span>
-              <h3 data-i18n="set1_h3">Набір «Перші відкриття» (1–3 роки)</h3>
+              <span class="set-card__age">1–3 роки / Моторика</span>
+              <h3>Набір «Перші відкриття» (1–3 роки)</h3>
               <ul class="set-card__list">
-                <li data-i18n="set1_li1">Дерев'яний геометричний сортер</li>
-                <li data-i18n="set1_li2">Пірамідка з натурального бука</li>
-                <li data-i18n="set1_li3">Картки-підказки для ігор із батьками</li>
+                <li>Дерев'яний геометричний сортер</li>
+                <li>Пірамідка з натурального бука</li>
+                <li>Картки-підказки для ігор із батьками</li>
               </ul>
               <div class="set-card__footer">
-                <span class="price" data-i18n="set1_price">1 050 грн</span>
-                <button type="button" class="btn btn-outline btn-sm js-pick-set" data-age="1-3" data-set="Набір «Перші відкриття» (1–3 роки) — 1 050 грн" data-set-en="First Discoveries Set (1–3 yrs) — 1,050 UAH" data-i18n="order_btn">Замовити</button>
+                <span class="price">1 050 грн</span>
+                <button type="button" class="btn btn-outline btn-sm js-pick-set" data-age="1-3" data-set="Набір «Перші відкриття» (1–3 роки) — 1 050 грн">Замовити</button>
               </div>
             </div>
           </article>
@@ -1604,20 +1556,20 @@
             <div class="photo-box">
               <img src="7.jpeg" alt="Дерев'яний баланс-конструктор і сортер Монтессорі 3-5 років" onerror="this.style.display='none'">
               <div class="photo-box__frame">07</div>
-              <div class="photo-box__title">Balance + Sorter</div>
+              <div class="photo-box__title">Баланс + сортер</div>
               <div class="photo-box__file">7.jpeg</div>
             </div>
             <div class="set-card__body">
-              <span class="set-card__age" data-i18n="set2_age">3–5 років / Логіка</span>
-              <h3 data-i18n="set2_h3">Дерев'яний баланс-конструктор + сортер (3–5 років)</h3>
+              <span class="set-card__age">3–5 років / Логіка</span>
+              <h3>Дерев'яний баланс-конструктор + сортер (3–5 років)</h3>
               <ul class="set-card__list">
-                <li data-i18n="set2_li1">Дерев'яний балансир із 18 деталей</li>
-                <li data-i18n="set2_li2">Сортер за кольорами та розмірами</li>
-                <li data-i18n="set2_li3">Бавовняний мішечок для зберігання</li>
+                <li>Дерев'яний балансир із 18 деталей</li>
+                <li>Сортер за кольорами та розмірами</li>
+                <li>Бавовняний мішечок для зберігання</li>
               </ul>
               <div class="set-card__footer">
-                <span class="price" data-i18n="set2_price">1 150 грн</span>
-                <button type="button" class="btn btn-outline btn-sm js-pick-set" data-age="3-5" data-set="Баланс-конструктор + сортер (3–5 років) — 1 150 грн" data-set-en="Balance Builder + Sorter (3–5 yrs) — 1,150 UAH" data-i18n="order_btn">Замовити</button>
+                <span class="price">1 150 грн</span>
+                <button type="button" class="btn btn-outline btn-sm js-pick-set" data-age="3-5" data-set="Баланс-конструктор + сортер (3–5 років) — 1 150 грн">Замовити</button>
               </div>
             </div>
           </article>
@@ -1627,20 +1579,20 @@
             <div class="photo-box">
               <img src="8.jpeg" alt="Сімейний сет настільних ігор для дітей 5-7 років" onerror="this.style.display='none'">
               <div class="photo-box__frame">08</div>
-              <div class="photo-box__title">Family Board Games</div>
+              <div class="photo-box__title">Сімейний сет</div>
               <div class="photo-box__file">8.jpeg</div>
             </div>
             <div class="set-card__body">
-              <span class="set-card__age" data-i18n="set3_age">5–7 років / Настільні ігри</span>
-              <h3 data-i18n="set3_h3">Сімейний сет настільних ігор (5–7 років)</h3>
+              <span class="set-card__age">5–7 років / Настільні ігри</span>
+              <h3>Сімейний сет настільних ігор (5–7 років)</h3>
               <ul class="set-card__list">
-                <li data-i18n="set3_li1">Настільна гра на логіку та швидку лічбу</li>
-                <li data-i18n="set3_li2">Мемо-головоломка з дерев'яними фішками</li>
-                <li data-i18n="set3_li3">Фірмове крафт-пакування в комплекті</li>
+                <li>Настільна гра на логіку та швидку лічбу</li>
+                <li>Мемо-головоломка з дерев'яними фішками</li>
+                <li>Фірмове крафт-пакування в комплекті</li>
               </ul>
               <div class="set-card__footer">
-                <span class="price" data-i18n="set3_price">1 290 грн</span>
-                <button type="button" class="btn btn-outline btn-sm js-pick-set" data-age="5-7" data-set="Сімейний сет настільних ігор (5–7 років) — 1 290 грн" data-set-en="Family Board Game Set (5–7 yrs) — 1,290 UAH" data-i18n="order_btn">Замовити</button>
+                <span class="price">1 290 грн</span>
+                <button type="button" class="btn btn-outline btn-sm js-pick-set" data-age="5-7" data-set="Сімейний сет настільних ігор (5–7 років) — 1 290 грн">Замовити</button>
               </div>
             </div>
           </article>
@@ -1652,90 +1604,90 @@
     <section id="order-form" class="form-section">
       <div class="container form-grid">
         <div class="form-copy">
-          <span class="eyebrow" data-i18n="form_eyebrow">Оформлення та підбір</span>
-          <h2 data-i18n="form_h2">Отримайте персональну підбірку або оформіть замовлення за 1 хвилину</h2>
-          <p data-i18n="form_lead">
+          <span class="eyebrow">Оформлення та підбір</span>
+          <h2>Отримайте персональну підбірку або оформіть замовлення за 1 хвилину</h2>
+          <p>
             Залиште контакти й оберіть вік дитини — надішлемо в месенджер 3–4 варіанти іграшок під ваш бюджет або одразу підтвердимо обраний набір.
           </p>
 
           <ul class="form-guarantees">
-            <li class="is-bonus"><span data-i18n="g1_text">+ 100 бонусних гривень на другу покупку</span> <span data-i18n="g1_tag">При замовленні на сайті</span></li>
-            <li><span data-i18n="g2_text">Відповідь у Telegram або Viber</span> <span data-i18n="g2_tag">До 15 хвилин</span></li>
-            <li><span data-i18n="g3_text">Безкоштовне подарункове пакування</span> <span data-i18n="g3_tag">За запитом</span></li>
-            <li><span data-i18n="g4_text">Оплата при отриманні або онлайн</span> <span data-i18n="g4_tag">Без ризику</span></li>
+            <li class="is-bonus"><span>+ 100 бонусних гривень на другу покупку</span> <span>При замовленні на сайті</span></li>
+            <li><span>Відповідь у Telegram або Viber</span> <span>До 15 хвилин</span></li>
+            <li><span>Безкоштовне подарункове пакування</span> <span>За запитом</span></li>
+            <li><span>Оплата при отриманні або онлайн</span> <span>Без ризику</span></li>
           </ul>
         </div>
 
         <div class="form-panel">
           <div id="selected-banner" class="selected-banner">
             <div>
-              <strong data-i18n="selected_prefix">Обрано:</strong> <span id="selected-banner-text"></span>
+              <strong>Обрано:</strong> <span id="selected-banner-text"></span>
             </div>
-            <button type="button" id="clear-selection" class="selected-banner__clear" data-i18n="change_btn">Змінити</button>
+            <button type="button" id="clear-selection" class="selected-banner__clear">Змінити</button>
           </div>
 
           <form id="likhtaryk-lead-form" class="lead-form" novalidate>
             <div class="field">
-              <label for="user-name" data-i18n="lbl_name">Ваше ім'я *</label>
-              <input type="text" id="user-name" name="name" class="input" placeholder="Олена" data-i18n-placeholder="ph_name" required>
+              <label for="user-name">Ваше ім'я *</label>
+              <input type="text" id="user-name" name="name" class="input" placeholder="Олена" required>
             </div>
 
             <div class="field">
-              <label for="user-contact" data-i18n="lbl_contact">Телефон або Telegram / Viber *</label>
-              <input type="text" id="user-contact" name="contact" class="input" placeholder="+38 (0__) ___-__-__ або @username" data-i18n-placeholder="ph_contact" required>
+              <label for="user-contact">Телефон або Telegram / Viber *</label>
+              <input type="text" id="user-contact" name="contact" class="input" placeholder="+38 (0__) ___-__-__ або @username" required>
             </div>
 
             <div class="field">
               <label for="user-email">Email *</label>
-              <input type="email" id="user-email" name="email" class="input" placeholder="olena@example.com" data-i18n-placeholder="ph_email" required>
+              <input type="email" id="user-email" name="email" class="input" placeholder="olena@example.com" required>
             </div>
 
             <div class="field">
-              <label for="child-age" data-i18n="lbl_age">Вік дитини</label>
+              <label for="child-age">Вік дитини</label>
               <select id="child-age" name="child_age" class="input">
-                <option value="1-3" data-i18n="opt_1_3">1–3 роки (дрібна моторика та сенсорика)</option>
-                <option value="3-5" data-i18n="opt_3_5">3–5 років (логіка, мовлення та уява)</option>
-                <option value="5-7" data-i18n="opt_5_7">5–7 років (підготовка до школи та настільні ігри)</option>
+                <option value="1-3">1–3 роки (дрібна моторика та сенсорика)</option>
+                <option value="3-5">3–5 років (логіка, мовлення та уява)</option>
+                <option value="5-7">5–7 років (підготовка до школи та настільні ігри)</option>
               </select>
             </div>
 
             <div class="field">
-              <label data-i18n="lbl_goal">Мета покупки</label>
+              <label>Мета покупки</label>
               <div class="segmented">
                 <label>
                   <input type="radio" name="goal" value="for_self" checked>
-                  <span data-i18n="goal_self">Для своєї дитини</span>
+                  <span>Для своєї дитини</span>
                 </label>
                 <label>
                   <input type="radio" name="goal" value="for_gift">
-                  <span data-i18n="goal_gift">На подарунок</span>
+                  <span>На подарунок</span>
                 </label>
               </div>
             </div>
 
             <label class="checkbox-field" for="email-opt-in">
               <input type="checkbox" id="email-opt-in" name="email_opt_in">
-              <span data-i18n="optin_text">Хочу отримувати email-розсилку з новинками, акціями та добірками іграшок</span>
+              <span>Хочу отримувати email-розсилку з новинками, акціями та добірками іграшок</span>
             </label>
 
             <input type="hidden" id="selected-set" name="selected_set" value="Персональна підбірка">
 
-            <div id="form-error" class="form-error-text" data-i18n="form_error">Будь ласка, заповніть ім'я, контакт і коректний email.</div>
+            <div id="form-error" class="form-error-text">Будь ласка, заповніть ім'я, контакт і коректний email.</div>
 
-            <button type="submit" id="cta-submit-btn" class="btn btn-primary" style="width: 100%;" data-i18n="submit_pick">
+            <button type="submit" id="cta-submit-btn" class="btn btn-primary" style="width: 100%;">
               Отримати підбірку іграшок
             </button>
 
-            <p class="form-footnote" data-i18n="form_footnote">
+            <p class="form-footnote">
               Натискаючи кнопку, ви погоджуєтеся з політикою конфіденційності та обробкою даних для зв'язку щодо заявки.
             </p>
           </form>
 
           <div id="form-success-msg" class="form-success" role="status" aria-live="polite">
-            <span class="eyebrow" data-i18n="success_eyebrow">Заявку прийнято</span>
-            <h3 data-i18n="success_h3">Дякуємо за звернення</h3>
-            <p data-i18n="success_p">Ми вже готуємо підбірку іграшок «Ліхтарик» і напишемо вам у зручний месенджер протягом 15 хвилин у робочий час. За вами закріплено + 100 бонусних гривень на другу покупку.</p>
-            <button type="button" id="reset-form-btn" class="btn btn-outline btn-sm" data-i18n="success_reset">Надіслати ще одну заявку</button>
+            <span class="eyebrow">Заявку прийнято</span>
+            <h3>Дякуємо за звернення</h3>
+            <p>Ми вже готуємо підбірку іграшок «Ліхтарик» і напишемо вам у зручний месенджер протягом 15 хвилин у робочий час. За вами закріплено + 100 бонусних гривень на другу покупку.</p>
+            <button type="button" id="reset-form-btn" class="btn btn-outline btn-sm">Надіслати ще одну заявку</button>
           </div>
         </div>
       </div>
@@ -1745,18 +1697,18 @@
     <section id="faq" class="faq-section">
       <div class="container faq-layout">
         <div>
-          <span class="eyebrow" data-i18n="faq_eyebrow">Довідка</span>
-          <h2 data-i18n="faq_h2">Часті запитання про доставку та вибір іграшок</h2>
+          <span class="eyebrow">Довідка</span>
+          <h2>Часті запитання про доставку та вибір іграшок</h2>
         </div>
 
         <div class="faq-list">
           <div class="faq-item is-open">
             <button class="faq-trigger" type="button" aria-expanded="true">
-              <h3 data-i18n="faq1_q">Як швидко ви відправляєте замовлення по Україні?</h3>
+              <h3>Як швидко ви відправляєте замовлення по Україні?</h3>
               <span class="faq-symbol">+</span>
             </button>
             <div class="faq-content" style="max-height: 220px;">
-              <div class="faq-content__inner" data-i18n="faq1_a">
+              <div class="faq-content__inner">
                 Замовлення, підтверджені до 16:00, відправляємо того ж дня Новою Поштою або Укрпоштою. Доставка по Україні зазвичай триває 1–2 дні.
               </div>
             </div>
@@ -1764,11 +1716,11 @@
 
           <div class="faq-item">
             <button class="faq-trigger" type="button" aria-expanded="false">
-              <h3 data-i18n="faq2_q">Чи можна замовити іграшку одразу в подарунковому пакуванні?</h3>
+              <h3>Чи можна замовити іграшку одразу в подарунковому пакуванні?</h3>
               <span class="faq-symbol">+</span>
             </button>
             <div class="faq-content">
-              <div class="faq-content__inner" data-i18n="faq2_a">
+              <div class="faq-content__inner">
                 Так. Оберіть у формі варіант «На подарунок», і ми безкоштовно запакуємо набір у фірмовий крафт-папір зі стрічкою та додамо листівку з вашим текстом.
               </div>
             </div>
@@ -1776,11 +1728,11 @@
 
           <div class="faq-item">
             <button class="faq-trigger" type="button" aria-expanded="false">
-              <h3 data-i18n="faq3_q">З яких матеріалів виготовлені дерев'яні іграшки?</h3>
+              <h3>З яких матеріалів виготовлені дерев'яні іграшки?</h3>
               <span class="faq-symbol">+</span>
             </button>
             <div class="faq-content">
-              <div class="faq-content__inner" data-i18n="faq3_a">
+              <div class="faq-content__inner">
                 Усі дерев'яні іграшки виготовлені з натурального бука та берези, ретельно відшліфовані й вкриті сертифікованими фарбами на водній основі, безпечними для дітей від 1 року.
               </div>
             </div>
@@ -1795,14 +1747,14 @@
     <div class="container">
       <div class="footer__grid">
         <div>
-          <div class="footer__brand" data-i18n="brand_name">Ліхтарик</div>
-          <p class="footer__desc" data-i18n="footer_desc">
+          <div class="footer__brand">Ліхтарик</div>
+          <p class="footer__desc">
             Світ розвитку починається з гри. Онлайн-магазин розвивальних іграшок Монтессорі, дерев'яних наборів і настільних ігор для дітей 1–7 років.
           </p>
         </div>
 
         <div>
-          <div class="footer__heading" data-i18n="footer_contacts">Контакти</div>
+          <div class="footer__heading">Контакти</div>
           <ul class="footer__list">
             <li><a href="tel:+380671234567">+38 (067) 123-45-67</a></li>
             <li><a href="mailto:hello@likhtaryk.ua">hello@likhtaryk.ua</a></li>
@@ -1811,280 +1763,24 @@
         </div>
 
         <div>
-          <div class="footer__heading" data-i18n="footer_hours">Графік роботи</div>
+          <div class="footer__heading">Графік роботи</div>
           <ul class="footer__list">
-            <li data-i18n="hours_1">Пн–Пт: 09:00 – 19:00</li>
-            <li data-i18n="hours_2">Сб–Нд: 10:00 – 17:00</li>
-            <li data-i18n="hours_3">Доставка по всій Україні</li>
+            <li>Пн–Пт: 09:00 – 19:00</li>
+            <li>Сб–Нд: 10:00 – 17:00</li>
+            <li>Доставка по всій Україні</li>
           </ul>
         </div>
       </div>
 
       <div class="footer__bottom">
-        <span data-i18n="footer_copy">&copy; 2026 Ліхтарик. Усі права захищено.</span>
-        <span class="goit-note" data-i18n="goit_note">Навчальний проєкт GoIT. Бізнес вигаданий</span>
+        <span>&copy; 2026 Ліхтарик. Усі права захищено.</span>
+        <span class="goit-note">Навчальний проєкт GoIT. Бізнес вигаданий</span>
       </div>
     </div>
   </footer>
 
   <script>
-    const translations = {
-      uk: {
-        page_title: "Купити розвивальні іграшки Монтессорі 1–7 років | Ліхтарик",
-        brand_name: "Ліхтарик",
-        brand_sub: "Розвивальні іграшки 1–7 років",
-        slogan: "Світ розвитку починається з гри",
-        nav_age: "За віком",
-        nav_approach: "Підхід",
-        nav_sets: "Набори",
-        nav_faq: "Питання",
-        hero_h1: "Розвивальні іграшки Монтессорі, які перетворюють гру на пізнання світу",
-        hero_lead: "Дерев'яні іграшки та настільні ігри для дітей 1–7 років, згруповані за віком і навичками. Без зайвого пошуку — для щоденного розвитку вдома або готового подарунка з доставкою по Україні.",
-        offer_tag: "Спеціальна пропозиція",
-        offer_text: "+100 грн на друге замовлення",
-        hero_cta: "Підібрати іграшки за віком",
-        hero_secondary: "Дивитися набори →",
-        hero_meta1_title: "Від 890 грн за набір",
-        hero_meta1_sub: "Чесні ціни без комісій маркетплейсів",
-        hero_meta2_title: "Доставка 1–2 дні по Україні",
-        hero_meta2_sub: "Відправляємо замовлення в день підтвердження",
-        photo_02: "Головне фото",
-        hero_cap_left: "Колекція Монтессорі",
-        hero_cap_right: "Вік 1–7 років",
-        trust_1: "Підбір іграшок за віком дитини",
-        trust_2: "Натуральний бук і фарби на водній основі",
-        trust_3: "Безкоштовне крафт-пакування для подарунків",
-        trust_4: "Швидка доставка по всій Україні",
-        age_eyebrow: "Вікова навігація",
-        age_h2: "Готові добірки розвивальних іграшок за віком дитини",
-        age_lead: "Обирайте набори Монтессорі за етапом розвитку малюка — кожна категорія сформована під конкретні навички.",
-        age1_label: "01 / Вік 1–3 роки",
-        age1_h3: "Для малюків 1–3 роки: дрібна моторика та сенсорика",
-        age1_p: "Сортери, рамки-вкладиші, пірамідки та шнурівки з натурального дерева для координації рухів, кольорів і форм.",
-        age1_price: "від 890 грн",
-        age2_label: "02 / Вік 3–5 років",
-        age2_h3: "Для дошкільнят 3–5 років: логіка, мовлення та уява",
-        age2_p: "Набори Монтессорі, дерев'яні балансири, мозаїки та перші настільні ігри для розвитку логіки, уваги й мислення.",
-        age2_price: "від 1 150 грн",
-        age3_label: "03 / Вік 5–7 років",
-        age3_h3: "Для дітей 5–7 років: підготовка до школи та настільні ігри",
-        age3_p: "Стратегічні настільні ігри для дошкільнят, дерев'яні головоломки й конструктори для лічби, пам'яті та командної гри.",
-        age3_price: "від 1 250 грн",
-        pick_btn: "Обрати →",
-        why_eyebrow: "Спеціалізований підхід",
-        why_h2: "Чому інтернет-магазин розвивальних іграшок «Ліхтарик» зручніший за маркетплейси",
-        why_lead: "Замість тисяч випадкових карток — продумана колекція безпечних дерев'яних іграшок, де батькам легко обрати справді корисну гру або подарунок дитині.",
-        why1_h3: "Безпечні дерев'яні іграшки без токсичних фарб",
-        why1_p: "Гладко відшліфований бук без гострих країв, гіпоалергенні фарби на водній основі та сертифікати безпеки для малюків від 1 року.",
-        why2_h3: "Жодних випадкових товарів — лише користь для розвитку",
-        why2_p: "Вузька спеціалізація на іграшках Монтессорі та настільних іграх. Кожен набір відповідає віковим нормам розвитку моторики, логіки й мовлення.",
-        why3_h3: "Подарункове пакування та швидка доставка по Україні",
-        why3_p: "Відправляємо замовлення в день підтвердження. Для подарунків безкоштовно додаємо лаконічне крафт-пакування та підписану листівку.",
-        sets_eyebrow: "Готові рішення",
-        sets_h2: "Популярні набори Монтессорі та настільні ігри",
-        sets_lead: "Оптимальні комплекти з прозорою ціною — для занять удома або як продуманий подарунок на день народження.",
-        set1_age: "1–3 роки / Моторика",
-        set1_h3: "Набір «Перші відкриття» (1–3 роки)",
-        set1_li1: "Дерев'яний геометричний сортер",
-        set1_li2: "Пірамідка з натурального бука",
-        set1_li3: "Картки-підказки для ігор із батьками",
-        set1_price: "1 050 грн",
-        set2_age: "3–5 років / Логіка",
-        set2_h3: "Дерев'яний баланс-конструктор + сортер (3–5 років)",
-        set2_li1: "Дерев'яний балансир із 18 деталей",
-        set2_li2: "Сортер за кольорами та розмірами",
-        set2_li3: "Бавовняний мішечок для зберігання",
-        set2_price: "1 150 грн",
-        set3_age: "5–7 років / Настільні ігри",
-        set3_h3: "Сімейний сет настільних ігор (5–7 років)",
-        set3_li1: "Настільна гра на логіку та швидку лічбу",
-        set3_li2: "Мемо-головоломка з дерев'яними фішками",
-        set3_li3: "Фірмове крафт-пакування в комплекті",
-        set3_price: "1 290 грн",
-        order_btn: "Замовити",
-        form_eyebrow: "Оформлення та підбір",
-        form_h2: "Отримайте персональну підбірку або оформіть замовлення за 1 хвилину",
-        form_lead: "Залиште контакти й оберіть вік дитини — надішлемо в месенджер 3–4 варіанти іграшок під ваш бюджет або одразу підтвердимо обраний набір.",
-        g1_text: "+ 100 бонусних гривень на другу покупку",
-        g1_tag: "При замовленні на сайті",
-        g2_text: "Відповідь у Telegram або Viber",
-        g2_tag: "До 15 хвилин",
-        g3_text: "Безкоштовне подарункове пакування",
-        g3_tag: "За запитом",
-        g4_text: "Оплата при отриманні або онлайн",
-        g4_tag: "Без ризику",
-        selected_prefix: "Обрано:",
-        change_btn: "Змінити",
-        lbl_name: "Ваше ім'я *",
-        ph_name: "Олена",
-        lbl_contact: "Телефон або Telegram / Viber *",
-        ph_contact: "+38 (0__) ___-__-__ або @username",
-        ph_email: "olena@example.com",
-        lbl_age: "Вік дитини",
-        opt_1_3: "1–3 роки (дрібна моторика та сенсорика)",
-        opt_3_5: "3–5 років (логіка, мовлення та уява)",
-        opt_5_7: "5–7 років (підготовка до школи та настільні ігри)",
-        lbl_goal: "Мета покупки",
-        goal_self: "Для своєї дитини",
-        goal_gift: "На подарунок",
-        optin_text: "Хочу отримувати email-розсилку з новинками, акціями та добірками іграшок",
-        form_error: "Будь ласка, заповніть ім'я, контакт і коректний email.",
-        submit_pick: "Отримати підбірку іграшок",
-        submit_order: "Оформити замовлення",
-        form_footnote: "Натискаючи кнопку, ви погоджуєтеся з політикою конфіденційності та обробкою даних для зв'язку щодо заявки.",
-        success_eyebrow: "Заявку прийнято",
-        success_h3: "Дякуємо за звернення",
-        success_p: "Ми вже готуємо підбірку іграшок «Ліхтарик» і напишемо вам у зручний месенджер протягом 15 хвилин у робочий час. За вами закріплено + 100 бонусних гривень на другу покупку.",
-        success_reset: "Надіслати ще одну заявку",
-        faq_eyebrow: "Довідка",
-        faq_h2: "Часті запитання про доставку та вибір іграшок",
-        faq1_q: "Як швидко ви відправляєте замовлення по Україні?",
-        faq1_a: "Замовлення, підтверджені до 16:00, відправляємо того ж дня Новою Поштою або Укрпоштою. Доставка по Україні зазвичай триває 1–2 дні.",
-        faq2_q: "Чи можна замовити іграшку одразу в подарунковому пакуванні?",
-        faq2_a: "Так. Оберіть у формі варіант «На подарунок», і ми безкоштовно запакуємо набір у фірмовий крафт-папір зі стрічкою та додамо листівку з вашим текстом.",
-        faq3_q: "З яких матеріалів виготовлені дерев'яні іграшки?",
-        faq3_a: "Усі дерев'яні іграшки виготовлені з натурального бука та берези, ретельно відшліфовані й вкриті сертифікованими фарбами на водній основі, безпечними для дітей від 1 року.",
-        footer_desc: "Світ розвитку починається з гри. Онлайн-магазин розвивальних іграшок Монтессорі, дерев'яних наборів і настільних ігор для дітей 1–7 років.",
-        footer_contacts: "Контакти",
-        footer_hours: "Графік роботи",
-        hours_1: "Пн–Пт: 09:00 – 19:00",
-        hours_2: "Сб–Нд: 10:00 – 17:00",
-        hours_3: "Доставка по всій Україні",
-        footer_copy: "© 2026 Ліхтарик. Усі права захищено.",
-        goit_note: "Навчальний проєкт GoIT. Бізнес вигаданий"
-      },
-      en: {
-        page_title: "Montessori Educational Toys for Ages 1–7 | Likhtaryk",
-        brand_name: "Likhtaryk",
-        brand_sub: "Educational toys ages 1–7",
-        slogan: "A world of growth begins with play",
-        nav_age: "By age",
-        nav_approach: "Approach",
-        nav_sets: "Sets",
-        nav_faq: "FAQ",
-        hero_h1: "Montessori educational toys that turn play into discovering the world",
-        hero_lead: "Wooden toys and board games for kids aged 1–7, thoughtfully grouped by age and skill. No endless searching — for everyday learning at home or a ready-to-gift box delivered across Ukraine.",
-        offer_tag: "Special offer",
-        offer_text: "+100 UAH bonus on your second order",
-        hero_cta: "Match toys by age",
-        hero_secondary: "View sets →",
-        hero_meta1_title: "From 890 UAH per set",
-        hero_meta1_sub: "Fair pricing without marketplace fees",
-        hero_meta2_title: "1–2 day delivery in Ukraine",
-        hero_meta2_sub: "Same-day dispatch after confirmation",
-        photo_02: "Hero photo",
-        hero_cap_left: "Montessori Collection",
-        hero_cap_right: "Ages 1–7",
-        trust_1: "Toy matching by child's age",
-        trust_2: "Solid beechwood & water-based paints",
-        trust_3: "Free kraft gift wrapping",
-        trust_4: "Fast delivery across Ukraine",
-        age_eyebrow: "Age navigation",
-        age_h2: "Curated educational toy sets by age",
-        age_lead: "Choose Montessori sets tailored to your child's developmental stage — every category targets specific skills.",
-        age1_label: "01 / Ages 1–3",
-        age1_h3: "Toddlers 1–3: fine motor skills & sensory play",
-        age1_p: "Wooden sorters, inset boards, stacking towers, and lacing toys to build hand-eye coordination, color, and shape recognition.",
-        age1_price: "from 890 UAH",
-        age2_label: "02 / Ages 3–5",
-        age2_h3: "Preschoolers 3–5: logic, speech & imagination",
-        age2_p: "Montessori kits, wooden balancers, mosaics, and first board games to encourage logical thinking, focus, and creativity.",
-        age2_price: "from 1,150 UAH",
-        age3_label: "03 / Ages 5–7",
-        age3_h3: "Kids 5–7: school readiness & board games",
-        age3_p: "Strategy board games, wooden puzzles, and construction sets for counting, memory, and cooperative play.",
-        age3_price: "from 1,250 UAH",
-        pick_btn: "Choose →",
-        why_eyebrow: "Focused approach",
-        why_h2: "Why Likhtaryk is easier than general marketplaces",
-        why_lead: "Instead of thousands of random listings — a curated collection of safe wooden toys where parents easily find a genuinely useful game or gift.",
-        why1_h3: "Safe wooden toys with non-toxic finishes",
-        why1_p: "Smoothly sanded beechwood with no sharp edges, hypoallergenic water-based paints, and safety certifications for ages 1+.",
-        why2_h3: "No random filler — pure developmental value",
-        why2_p: "A narrow focus on Montessori toys and board games. Every set matches age-appropriate milestones for motor skills, logic, and speech.",
-        why3_h3: "Gift wrapping & fast shipping across Ukraine",
-        why3_p: "Orders ship the same day they are confirmed. Gifts include complimentary minimalist kraft wrapping and a signed card.",
-        sets_eyebrow: "Ready-made solutions",
-        sets_h2: "Popular Montessori sets & board games",
-        sets_lead: "Balanced bundles with transparent pricing — great for home learning or as a thoughtful birthday gift.",
-        set1_age: "1–3 yrs / Motor skills",
-        set1_h3: "First Discoveries Set (1–3 yrs)",
-        set1_li1: "Wooden geometric shape sorter",
-        set1_li2: "Natural beechwood stacking pyramid",
-        set1_li3: "Activity prompt cards for parents",
-        set1_price: "1,050 UAH",
-        set2_age: "3–5 yrs / Logic",
-        set2_h3: "Wooden Balance Builder + Sorter (3–5 yrs)",
-        set2_li1: "18-piece wooden balance set",
-        set2_li2: "Color and size sorting tray",
-        set2_li3: "Cotton storage pouch",
-        set2_price: "1,150 UAH",
-        set3_age: "5–7 yrs / Board games",
-        set3_h3: "Family Board Game Set (5–7 yrs)",
-        set3_li1: "Logic and quick-counting board game",
-        set3_li2: "Wooden memory puzzle",
-        set3_li3: "Signature kraft gift box included",
-        set3_price: "1,290 UAH",
-        order_btn: "Order",
-        form_eyebrow: "Selection & Order",
-        form_h2: "Get a personalized selection or order in 1 minute",
-        form_lead: "Leave your details and your child's age — we'll send 3–4 options via messenger to fit your budget or confirm your chosen set right away.",
-        g1_text: "+100 UAH bonus on your second purchase",
-        g1_tag: "When ordering online",
-        g2_text: "Reply in Telegram or Viber",
-        g2_tag: "Within 15 min",
-        g3_text: "Complimentary gift wrapping",
-        g3_tag: "On request",
-        g4_text: "Pay on delivery or online",
-        g4_tag: "Risk-free",
-        selected_prefix: "Selected:",
-        change_btn: "Change",
-        lbl_name: "Your name *",
-        ph_name: "Olena",
-        lbl_contact: "Phone or Telegram / Viber *",
-        ph_contact: "+38 (0__) ___-__-__ or @username",
-        ph_email: "olena@example.com",
-        lbl_age: "Child's age",
-        opt_1_3: "1–3 yrs (fine motor & sensory play)",
-        opt_3_5: "3–5 yrs (logic, speech & imagination)",
-        opt_5_7: "5–7 yrs (school readiness & board games)",
-        lbl_goal: "Purpose",
-        goal_self: "For my child",
-        goal_gift: "As a gift",
-        optin_text: "I'd like to receive emails with new arrivals, offers, and age-based toy picks",
-        form_error: "Please enter your name, contact, and a valid email.",
-        submit_pick: "Get toy recommendations",
-        submit_order: "Place order",
-        form_footnote: "By submitting, you agree to our Privacy Policy and data processing to follow up on your request.",
-        success_eyebrow: "Request received",
-        success_h3: "Thank you for reaching out",
-        success_p: "We are preparing your Likhtaryk selection and will message you within 15 minutes during business hours. +100 UAH bonus on your second order is reserved for you.",
-        success_reset: "Send another request",
-        faq_eyebrow: "Help",
-        faq_h2: "FAQ about shipping and choosing toys",
-        faq1_q: "How fast do you ship across Ukraine?",
-        faq1_a: "Orders confirmed before 4:00 PM ship the same day via Nova Poshta or Ukrposhta. Delivery typically takes 1–2 days.",
-        faq2_q: "Can I order a set in gift wrapping?",
-        faq2_a: "Yes. Select “As a gift” in the form and we will wrap your set in kraft paper with ribbon and a personalized card for free.",
-        faq3_q: "What materials are your wooden toys made of?",
-        faq3_a: "All wooden toys are crafted from solid beech and birch, smoothly sanded and finished with certified water-based paints safe for ages 1+.",
-        footer_desc: "A world of growth begins with play. Online store for Montessori educational toys, wooden sets, and board games for kids aged 1–7.",
-        footer_contacts: "Contacts",
-        footer_hours: "Hours",
-        hours_1: "Mon–Fri: 09:00 – 19:00",
-        hours_2: "Sat–Sun: 10:00 – 17:00",
-        hours_3: "Delivery across Ukraine",
-        footer_copy: "© 2026 Likhtaryk. All rights reserved.",
-        goit_note: "GoIT training project. Fictional business"
-      }
-    };
-
-    let currentLang = 'uk';
-    let currentSubmitMode = 'pick';
-
-    const langBtns = document.querySelectorAll('.js-lang-btn');
     const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
-    const mobileMenuClose = document.getElementById('mobile-menu-close');
     const mobileMenu = document.getElementById('mobile-menu');
     const menuBackdrop = document.getElementById('menu-backdrop');
 
@@ -2103,74 +1799,31 @@
     const submitBtn = document.getElementById('cta-submit-btn');
     const resetFormBtn = document.getElementById('reset-form-btn');
 
-    function setLanguage(lang) {
-      currentLang = lang;
-      const dict = translations[lang];
-      document.documentElement.lang = lang;
-      document.title = dict.page_title;
+    // Бокове меню (відкривається під хедером)
+    function toggleMobileMenu(forceState) {
+      const isOpen = typeof forceState === 'boolean'
+        ? forceState
+        : !mobileMenu.classList.contains('is-open');
 
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.dataset.i18n;
-        if (dict[key]) el.textContent = dict[key];
-      });
-
-      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-        const key = el.dataset.i18nPlaceholder;
-        if (dict[key]) el.setAttribute('placeholder', dict[key]);
-      });
-
-      submitBtn.textContent = currentSubmitMode === 'order' ? dict.submit_order : dict.submit_pick;
-
-      langBtns.forEach(btn => {
-        const active = btn.dataset.lang === lang;
-        btn.classList.toggle('is-active', active);
-        btn.setAttribute('aria-pressed', String(active));
-      });
-
-      try {
-        localStorage.setItem('likhtaryk_lang', lang);
-      } catch (e) {}
+      mobileMenu.classList.toggle('is-open', isOpen);
+      menuBackdrop.classList.toggle('is-open', isOpen);
+      mobileMenu.setAttribute('aria-hidden', String(!isOpen));
+      menuBackdrop.setAttribute('aria-hidden', String(!isOpen));
+      mobileMenuToggle.setAttribute('aria-expanded', String(isOpen));
+      mobileMenuToggle.setAttribute('aria-label', isOpen ? 'Закрити меню' : 'Відкрити меню');
+      document.body.classList.toggle('menu-open', isOpen);
     }
 
-    langBtns.forEach(btn => {
-      btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
-    });
-
-    try {
-      const savedLang = localStorage.getItem('likhtaryk_lang');
-      if (savedLang === 'en') setLanguage('en');
-    } catch (e) {}
-
-    // Бокове меню (drawer) + блюр/затемнення
-    function openMobileMenu() {
-      mobileMenu.classList.add('is-open');
-      menuBackdrop.classList.add('is-open');
-      mobileMenu.setAttribute('aria-hidden', 'false');
-      menuBackdrop.setAttribute('aria-hidden', 'false');
-      mobileMenuToggle.setAttribute('aria-expanded', 'true');
-      document.body.classList.add('menu-open');
-    }
-
-    function closeMobileMenu() {
-      mobileMenu.classList.remove('is-open');
-      menuBackdrop.classList.remove('is-open');
-      mobileMenu.setAttribute('aria-hidden', 'true');
-      menuBackdrop.setAttribute('aria-hidden', 'true');
-      mobileMenuToggle.setAttribute('aria-expanded', 'false');
-      document.body.classList.remove('menu-open');
-    }
-
-    mobileMenuToggle.addEventListener('click', openMobileMenu);
-    mobileMenuClose.addEventListener('click', closeMobileMenu);
-    menuBackdrop.addEventListener('click', closeMobileMenu);
+    mobileMenuToggle.addEventListener('click', () => toggleMobileMenu());
+    menuBackdrop.addEventListener('click', () => toggleMobileMenu(false));
 
     document.querySelectorAll('.js-mobile-link').forEach(link => {
-      link.addEventListener('click', closeMobileMenu);
+      link.addEventListener('click', () => toggleMobileMenu(false));
     });
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && mobileMenu.classList.contains('is-open')) {
-        closeMobileMenu();
+        toggleMobileMenu(false);
       }
     });
 
@@ -2182,14 +1835,13 @@
       link.addEventListener('click', (e) => {
         e.preventDefault();
         const age = link.dataset.age;
-        const label = currentLang === 'en' ? link.dataset.labelEn : link.dataset.label;
+        const label = link.dataset.label;
 
-        currentSubmitMode = 'pick';
         ageSelect.value = age;
-        selectedSetInput.value = link.dataset.label;
+        selectedSetInput.value = label;
         selectedBannerText.textContent = label;
         selectedBanner.classList.add('is-visible');
-        submitBtn.textContent = translations[currentLang].submit_pick;
+        submitBtn.textContent = 'Отримати підбірку іграшок';
         scrollToForm();
       });
     });
@@ -2197,23 +1849,21 @@
     document.querySelectorAll('.js-pick-set').forEach(btn => {
       btn.addEventListener('click', () => {
         const age = btn.dataset.age;
-        const setLabel = currentLang === 'en' ? btn.dataset.setEn : btn.dataset.set;
+        const set = btn.dataset.set;
 
-        currentSubmitMode = 'order';
         ageSelect.value = age;
-        selectedSetInput.value = btn.dataset.set;
-        selectedBannerText.textContent = setLabel;
+        selectedSetInput.value = set;
+        selectedBannerText.textContent = set;
         selectedBanner.classList.add('is-visible');
-        submitBtn.textContent = translations[currentLang].submit_order;
+        submitBtn.textContent = 'Оформити замовлення';
         scrollToForm();
       });
     });
 
     clearSelectionBtn.addEventListener('click', () => {
-      currentSubmitMode = 'pick';
       selectedSetInput.value = 'Персональна підбірка';
       selectedBanner.classList.remove('is-visible');
-      submitBtn.textContent = translations[currentLang].submit_pick;
+      submitBtn.textContent = 'Отримати підбірку іграшок';
     });
 
     leadForm.addEventListener('submit', (e) => {
@@ -2230,7 +1880,6 @@
       emailInput.classList.toggle('is-error', !emailValid);
 
       if (!name || !contact || !emailValid) {
-        errorMsg.textContent = translations[currentLang].form_error;
         errorMsg.classList.add('is-visible');
         return;
       }
@@ -2258,9 +1907,8 @@
 
     resetFormBtn.addEventListener('click', () => {
       leadForm.reset();
-      currentSubmitMode = 'pick';
       selectedSetInput.value = 'Персональна підбірка';
-      submitBtn.textContent = translations[currentLang].submit_pick;
+      submitBtn.textContent = 'Отримати підбірку іграшок';
       successMsg.classList.remove('is-visible');
       leadForm.style.display = 'grid';
     });
