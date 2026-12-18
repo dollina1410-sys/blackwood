@@ -67,6 +67,8 @@
     html {
       scroll-behavior: smooth;
       font-size: 16px;
+      overflow-x: clip;
+      max-width: 100%;
     }
 
     body {
@@ -75,6 +77,12 @@
       color: var(--ink-dark);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+      max-width: 100%;
+    }
+
+    main {
+      overflow-x: clip;
     }
 
     body.menu-open {
@@ -130,12 +138,12 @@
       font-size: 0.92rem;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      padding: 16px 32px;
+      padding: 16px 28px;
       border: 1px solid transparent;
       cursor: pointer;
       transition: background-color var(--transition), color var(--transition), border-color var(--transition);
       text-align: center;
-      white-space: nowrap;
+      max-width: 100%;
     }
 
     .btn-primary {
@@ -237,34 +245,60 @@
       z-index: 2;
     }
 
-    /* HEADER */
+    /* HEADER (Mobile-first: бургер зліва, лого в центрі, UA|EN справа) */
     .header {
       position: sticky;
       top: 0;
       z-index: 100;
       background-color: rgba(250, 247, 242, 0.96);
       backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
     }
 
     .header__inner {
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      justify-content: space-between;
       height: 64px;
-      gap: 12px;
+      gap: 8px;
+    }
+
+    /* Мобільна кнопка-бургер без рамки */
+    .menu-toggle {
+      justify-self: start;
+      width: 40px;
+      height: 40px;
+      background-color: transparent;
+      border: none;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background-color: var(--ink-dark);
+      transition: transform var(--transition), opacity var(--transition);
     }
 
     .brand {
+      justify-self: center;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       min-width: 0;
     }
 
     .brand__logo {
-      height: 36px;
-      width: 36px;
+      height: 34px;
+      width: 34px;
       flex-shrink: 0;
       object-fit: contain;
       background-color: var(--bg-linen);
@@ -278,7 +312,7 @@
 
     .brand__name {
       font-weight: 800;
-      font-size: 1rem;
+      font-size: 0.98rem;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       line-height: 1.1;
@@ -310,6 +344,7 @@
     }
 
     .header__right {
+      justify-self: end;
       display: flex;
       align-items: center;
       gap: 10px;
@@ -334,11 +369,11 @@
       background: transparent;
       border: none;
       font-family: var(--font-main);
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      padding: 8px 10px;
+      padding: 7px 9px;
       color: var(--ink-muted);
       cursor: pointer;
       transition: background-color var(--transition), color var(--transition);
@@ -353,63 +388,75 @@
       color: #FFFFFF;
     }
 
-    /* Мобільна кнопка-бургер */
-    .menu-toggle {
-      width: 38px;
-      height: 36px;
-      background-color: transparent;
-      border: 1px solid var(--border-dark);
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      cursor: pointer;
-      padding: 0;
-    }
-
-    .menu-toggle span {
-      display: block;
-      width: 18px;
-      height: 1.5px;
-      background-color: var(--ink-dark);
-      transition: transform var(--transition), opacity var(--transition);
-    }
-
-    .menu-toggle[aria-expanded="true"] span:nth-child(1) {
-      transform: translateY(6.5px) rotate(45deg);
-    }
-
-    .menu-toggle[aria-expanded="true"] span:nth-child(2) {
+    /* Затемнений та розмитий фон під бокове меню */
+    .menu-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(31, 29, 27, 0.45);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       opacity: 0;
+      pointer-events: none;
+      z-index: 190;
+      transition: opacity 0.25s ease;
     }
 
-    .menu-toggle[aria-expanded="true"] span:nth-child(3) {
-      transform: translateY(-6.5px) rotate(-45deg);
+    .menu-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
     }
 
-    /* Мобільне випадаюче меню */
+    /* Бокове виїзне меню зліва (Drawer) */
     .mobile-menu {
-      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      height: 100dvh;
+      width: min(300px, 82vw);
       background-color: var(--bg-linen);
-      border-top: 1px solid var(--border);
-      padding: 20px;
+      border-right: 1px solid var(--border);
+      z-index: 200;
+      padding: 20px 24px 28px;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(-100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .mobile-menu.is-open {
-      display: block;
+      transform: translateX(0);
+    }
+
+    .mobile-menu__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .mobile-menu__close {
+      background: transparent;
+      border: none;
+      font-family: var(--font-main);
+      font-size: 1.75rem;
+      line-height: 1;
+      color: var(--ink-dark);
+      cursor: pointer;
+      padding: 4px;
     }
 
     .mobile-menu__links {
       display: grid;
-      border-top: 1px solid var(--border);
-      margin-bottom: 18px;
+      margin-bottom: 24px;
     }
 
     .mobile-menu__links a {
-      padding: 14px 0;
+      padding: 16px 0;
       border-bottom: 1px solid var(--border);
-      font-size: 0.96rem;
+      font-size: 1rem;
       font-weight: 600;
       display: flex;
       justify-content: space-between;
@@ -417,9 +464,12 @@
     }
 
     .mobile-menu__meta {
+      margin-top: auto;
       display: flex;
       flex-direction: column;
       gap: 6px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
     }
 
     .mobile-menu__phone {
@@ -429,7 +479,7 @@
     }
 
     .mobile-menu__slogan {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--accent-terracotta);
       font-weight: 600;
     }
@@ -448,8 +498,9 @@
     }
 
     .hero h1 {
-      font-size: clamp(1.95rem, 4vw, 3.2rem);
+      font-size: clamp(1.9rem, 4vw, 3.2rem);
       margin-bottom: 20px;
+      overflow-wrap: break-word;
     }
 
     .hero__lead {
@@ -490,7 +541,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 20px;
+      gap: 18px 24px;
       margin-bottom: 36px;
     }
 
@@ -517,6 +568,7 @@
     .hero__caption {
       display: flex;
       justify-content: space-between;
+      gap: 12px;
       padding: 12px 0 0;
       font-size: 0.78rem;
       color: var(--ink-light);
@@ -570,7 +622,8 @@
     }
 
     .section-head h2 {
-      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      overflow-wrap: break-word;
     }
 
     .section-head p {
@@ -608,7 +661,7 @@
     }
 
     .age-card__body {
-      padding: 26px;
+      padding: 24px;
       display: flex;
       flex-direction: column;
       flex-grow: 1;
@@ -637,6 +690,7 @@
 
     .card-bottom {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
@@ -670,8 +724,8 @@
       padding: 28px 0;
       border-bottom: 1px solid var(--border);
       display: grid;
-      grid-template-columns: 44px 1fr;
-      gap: 16px;
+      grid-template-columns: 40px 1fr;
+      gap: 14px;
     }
 
     .why-item__index {
@@ -715,7 +769,7 @@
     }
 
     .set-card__body {
-      padding: 26px;
+      padding: 24px;
       display: flex;
       flex-direction: column;
       flex-grow: 1;
@@ -761,6 +815,7 @@
       padding-top: 18px;
       border-top: 1px solid var(--border);
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
@@ -780,7 +835,7 @@
     }
 
     .form-copy h2 {
-      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      font-size: clamp(1.65rem, 3vw, 2.3rem);
       margin-bottom: 18px;
     }
 
@@ -801,9 +856,10 @@
       font-size: 0.92rem;
       font-weight: 500;
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 6px 12px;
     }
 
     .form-guarantees li.is-bonus {
@@ -811,23 +867,22 @@
       color: var(--ink-dark);
     }
 
-    .form-guarantees li.is-bonus span {
+    .form-guarantees li.is-bonus > span:last-child {
       color: var(--accent-terracotta);
       font-weight: 800;
     }
 
-    .form-guarantees span {
+    .form-guarantees > li > span:last-child {
       color: var(--ink-light);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      flex-shrink: 0;
     }
 
     .form-panel {
       background-color: var(--bg-white);
       border: 1px solid var(--border-dark);
-      padding: 32px 24px;
+      padding: 28px 20px;
     }
 
     .selected-banner {
@@ -857,6 +912,7 @@
       color: var(--ink-muted);
       cursor: pointer;
       text-decoration: underline;
+      flex-shrink: 0;
     }
 
     .lead-form {
@@ -922,7 +978,7 @@
     .segmented span {
       display: block;
       text-align: center;
-      padding: 13px 10px;
+      padding: 13px 8px;
       background-color: var(--bg-linen);
       color: var(--ink-muted);
       cursor: pointer;
@@ -1042,7 +1098,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 16px;
       text-align: left;
       cursor: pointer;
     }
@@ -1146,11 +1202,14 @@
     /* DESKTOP */
     @media (min-width: 768px) {
       .header__inner {
+        display: flex;
+        justify-content: space-between;
         height: 80px;
         gap: 20px;
       }
 
       .brand {
+        justify-self: auto;
         gap: 14px;
       }
 
@@ -1176,12 +1235,18 @@
       }
 
       .header__right {
+        justify-self: auto;
         gap: 20px;
       }
 
+      .lang-switch button {
+        font-size: 0.75rem;
+        padding: 8px 10px;
+      }
+
       .menu-toggle,
-      .mobile-menu,
-      .mobile-menu.is-open {
+      .menu-backdrop,
+      .mobile-menu {
         display: none;
       }
 
@@ -1262,8 +1327,15 @@
   <!-- HEADER -->
   <header class="header">
     <div class="container header__inner">
+      <!-- Зліва на мобільному: бургер без рамки -->
+      <button type="button" id="mobile-menu-toggle" class="menu-toggle" aria-label="Відкрити меню" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- По центру на мобільному / зліва на десктопі: логотип -->
       <a href="#" class="brand" aria-label="Ліхтарик — на головну">
-        <!-- Фото 1: Логотип (1.jpeg) -->
         <img src="1.jpeg" alt="Логотип інтернет-магазину Ліхтарик" class="brand__logo" onerror="this.style.display='none'">
         <div class="brand__text">
           <span class="brand__name" data-i18n="brand_name">Ліхтарик</span>
@@ -1271,6 +1343,7 @@
         </div>
       </a>
 
+      <!-- Навігація (десктоп) -->
       <nav class="nav" aria-label="Навігація сайтом">
         <a href="#age-collections" data-i18n="nav_age">За віком</a>
         <a href="#why-us" data-i18n="nav_approach">Підхід</a>
@@ -1278,6 +1351,7 @@
         <a href="#faq" data-i18n="nav_faq">Питання</a>
       </nav>
 
+      <!-- Справа: телефон (десктоп) + перемикання мови -->
       <div class="header__right">
         <a href="tel:+380671234567" class="header__phone">+38 (067) 123-45-67</a>
 
@@ -1285,36 +1359,39 @@
           <button type="button" class="js-lang-btn is-active" data-lang="uk" aria-pressed="true">UA</button>
           <button type="button" class="js-lang-btn" data-lang="en" aria-pressed="false">EN</button>
         </div>
-
-        <button type="button" id="mobile-menu-toggle" class="menu-toggle" aria-label="Відкрити меню" aria-expanded="false" aria-controls="mobile-menu">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </div>
-    </div>
-
-    <!-- Мобільне меню -->
-    <div id="mobile-menu" class="mobile-menu" aria-hidden="true">
-      <div class="mobile-menu__links">
-        <a href="#age-collections" class="js-mobile-link"><span data-i18n="nav_age">За віком</span><span>&rarr;</span></a>
-        <a href="#why-us" class="js-mobile-link"><span data-i18n="nav_approach">Підхід</span><span>&rarr;</span></a>
-        <a href="#popular-sets" class="js-mobile-link"><span data-i18n="nav_sets">Набори</span><span>&rarr;</span></a>
-        <a href="#faq" class="js-mobile-link"><span data-i18n="nav_faq">Питання</span><span>&rarr;</span></a>
-      </div>
-      <div class="mobile-menu__meta">
-        <a href="tel:+380671234567" class="mobile-menu__phone">+38 (067) 123-45-67</a>
-        <span class="mobile-menu__slogan" data-i18n="slogan">Світ розвитку починається з гри</span>
       </div>
     </div>
   </header>
+
+  <!-- Затемнення + блюр фону для мобільного меню -->
+  <div id="menu-backdrop" class="menu-backdrop" aria-hidden="true"></div>
+
+  <!-- Бокове виїзне меню зліва -->
+  <aside id="mobile-menu" class="mobile-menu" aria-label="Мобільна навігація" aria-hidden="true">
+    <div class="mobile-menu__head">
+      <span class="brand__name" data-i18n="brand_name">Ліхтарик</span>
+      <button type="button" id="mobile-menu-close" class="mobile-menu__close" aria-label="Закрити меню">&times;</button>
+    </div>
+
+    <div class="mobile-menu__links">
+      <a href="#age-collections" class="js-mobile-link"><span data-i18n="nav_age">За віком</span><span>&rarr;</span></a>
+      <a href="#why-us" class="js-mobile-link"><span data-i18n="nav_approach">Підхід</span><span>&rarr;</span></a>
+      <a href="#popular-sets" class="js-mobile-link"><span data-i18n="nav_sets">Набори</span><span>&rarr;</span></a>
+      <a href="#faq" class="js-mobile-link"><span data-i18n="nav_faq">Питання</span><span>&rarr;</span></a>
+    </div>
+
+    <div class="mobile-menu__meta">
+      <a href="tel:+380671234567" class="mobile-menu__phone">+38 (067) 123-45-67</a>
+      <span class="mobile-menu__slogan" data-i18n="slogan">Світ розвитку починається з гри</span>
+    </div>
+  </aside>
 
   <main>
     <!-- ЕКРАН 1: HERO -->
     <section class="hero">
       <div class="container hero__grid">
         <div>
-          <span class="eyebrow" data-i18n="hero_eyebrow">Світ розвитку починається з гри · Іграшки Монтессорі 1–7 років</span>
+          <span class="eyebrow" data-i18n="slogan">Світ розвитку починається з гри</span>
           <h1 data-i18n="hero_h1">Розвивальні іграшки Монтессорі, які перетворюють гру на пізнання світу</h1>
           <p class="hero__lead" data-i18n="hero_lead">
             Дерев'яні іграшки та настільні ігри для дітей 1–7 років, згруповані за віком і навичками. Без зайвого пошуку — для щоденного розвитку вдома або готового подарунка з доставкою по Україні.
@@ -1345,7 +1422,6 @@
 
         <div>
           <div class="photo-box">
-            <!-- Фото 2: Головне фото (2.jpeg) -->
             <img src="2.jpeg" alt="Дерев'яні розвивальні іграшки Монтессорі для дітей від магазину Ліхтарик" onerror="this.style.display='none'">
             <div class="photo-box__frame">02</div>
             <div class="photo-box__title" data-i18n="photo_02">Головне фото</div>
@@ -1583,10 +1659,10 @@
           </p>
 
           <ul class="form-guarantees">
-            <li class="is-bonus"><span style="text-transform:none; letter-spacing:0; font-size:0.92rem; color:var(--ink-dark); font-weight:700;" data-i18n="g1_text">+ 100 бонусних гривень на другу покупку</span> <span data-i18n="g1_tag">При замовленні на сайті</span></li>
-            <li><div data-i18n="g2_text">Відповідь у Telegram або Viber</div> <span data-i18n="g2_tag">До 15 хвилин</span></li>
-            <li><div data-i18n="g3_text">Безкоштовне подарункове пакування</div> <span data-i18n="g3_tag">За запитом</span></li>
-            <li><div data-i18n="g4_text">Оплата при отриманні або онлайн</div> <span data-i18n="g4_tag">Без ризику</span></li>
+            <li class="is-bonus"><span data-i18n="g1_text">+ 100 бонусних гривень на другу покупку</span> <span data-i18n="g1_tag">При замовленні на сайті</span></li>
+            <li><span data-i18n="g2_text">Відповідь у Telegram або Viber</span> <span data-i18n="g2_tag">До 15 хвилин</span></li>
+            <li><span data-i18n="g3_text">Безкоштовне подарункове пакування</span> <span data-i18n="g3_tag">За запитом</span></li>
+            <li><span data-i18n="g4_text">Оплата при отриманні або онлайн</span> <span data-i18n="g4_tag">Без ризику</span></li>
           </ul>
         </div>
 
@@ -1762,7 +1838,6 @@
         nav_approach: "Підхід",
         nav_sets: "Набори",
         nav_faq: "Питання",
-        hero_eyebrow: "Світ розвитку починається з гри · Іграшки Монтессорі 1–7 років",
         hero_h1: "Розвивальні іграшки Монтессорі, які перетворюють гру на пізнання світу",
         hero_lead: "Дерев'яні іграшки та настільні ігри для дітей 1–7 років, згруповані за віком і навичками. Без зайвого пошуку — для щоденного розвитку вдома або готового подарунка з доставкою по Україні.",
         offer_tag: "Спеціальна пропозиція",
@@ -1887,7 +1962,6 @@
         nav_approach: "Approach",
         nav_sets: "Sets",
         nav_faq: "FAQ",
-        hero_eyebrow: "A world of growth begins with play · Montessori Toys 1–7 yrs",
         hero_h1: "Montessori educational toys that turn play into discovering the world",
         hero_lead: "Wooden toys and board games for kids aged 1–7, thoughtfully grouped by age and skill. No endless searching — for everyday learning at home or a ready-to-gift box delivered across Ukraine.",
         offer_tag: "Special offer",
@@ -2010,7 +2084,9 @@
 
     const langBtns = document.querySelectorAll('.js-lang-btn');
     const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+    const mobileMenuClose = document.getElementById('mobile-menu-close');
     const mobileMenu = document.getElementById('mobile-menu');
+    const menuBackdrop = document.getElementById('menu-backdrop');
 
     const leadForm = document.getElementById('likhtaryk-lead-form');
     const successMsg = document.getElementById('form-success-msg');
@@ -2065,23 +2141,37 @@
       if (savedLang === 'en') setLanguage('en');
     } catch (e) {}
 
-    // Мобільне меню
+    // Бокове меню (drawer) + блюр/затемнення
+    function openMobileMenu() {
+      mobileMenu.classList.add('is-open');
+      menuBackdrop.classList.add('is-open');
+      mobileMenu.setAttribute('aria-hidden', 'false');
+      menuBackdrop.setAttribute('aria-hidden', 'false');
+      mobileMenuToggle.setAttribute('aria-expanded', 'true');
+      document.body.classList.add('menu-open');
+    }
+
     function closeMobileMenu() {
       mobileMenu.classList.remove('is-open');
+      menuBackdrop.classList.remove('is-open');
       mobileMenu.setAttribute('aria-hidden', 'true');
+      menuBackdrop.setAttribute('aria-hidden', 'true');
       mobileMenuToggle.setAttribute('aria-expanded', 'false');
       document.body.classList.remove('menu-open');
     }
 
-    mobileMenuToggle.addEventListener('click', () => {
-      const isOpen = mobileMenu.classList.toggle('is-open');
-      mobileMenu.setAttribute('aria-hidden', String(!isOpen));
-      mobileMenuToggle.setAttribute('aria-expanded', String(isOpen));
-      document.body.classList.toggle('menu-open', isOpen);
-    });
+    mobileMenuToggle.addEventListener('click', openMobileMenu);
+    mobileMenuClose.addEventListener('click', closeMobileMenu);
+    menuBackdrop.addEventListener('click', closeMobileMenu);
 
     document.querySelectorAll('.js-mobile-link').forEach(link => {
       link.addEventListener('click', closeMobileMenu);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileMenu.classList.contains('is-open')) {
+        closeMobileMenu();
+      }
     });
 
     function scrollToForm() {
